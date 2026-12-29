@@ -10,11 +10,56 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AceRouteImport } from './routes/ace'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CreateRouteImport } from './routes/create'
+import { Route as DemonstrationRouteImport } from './routes/demonstration'
+import { Route as HowToPlayRouteImport } from './routes/how-to-play'
+import { Route as JoinRouteImport } from './routes/join'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RetailersRouteImport } from './routes/retailers'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ApiSplatRouteImport } from './routes/api/$'
+import { Route as RoomCodeRouteImport } from './routes/room/$code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AceRoute = AceRouteImport.update({
+  id: '/ace',
+  path: '/ace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateRoute = CreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemonstrationRoute = DemonstrationRouteImport.update({
+  id: '/demonstration',
+  path: '/demonstration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowToPlayRoute = HowToPlayRouteImport.update({
+  id: '/how-to-play',
+  path: '/how-to-play',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RetailersRoute = RetailersRouteImport.update({
@@ -22,31 +67,123 @@ const RetailersRoute = RetailersRouteImport.update({
   path: '/retailers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSplatRoute = ApiSplatRouteImport.update({
+  id: '/api/$',
+  path: '/api/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomCodeRoute = RoomCodeRouteImport.update({
+  id: '/room/$code',
+  path: '/room/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ace': typeof AceRoute
+  '/admin': typeof AdminRoute
+  '/create': typeof CreateRoute
+  '/demonstration': typeof DemonstrationRoute
+  '/how-to-play': typeof HowToPlayRoute
+  '/join': typeof JoinRoute
+  '/privacy': typeof PrivacyRoute
   '/retailers': typeof RetailersRoute
+  '/settings': typeof SettingsRoute
+  '/api/$': typeof ApiSplatRoute
+  '/room/$code': typeof RoomCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ace': typeof AceRoute
+  '/admin': typeof AdminRoute
+  '/create': typeof CreateRoute
+  '/demonstration': typeof DemonstrationRoute
+  '/how-to-play': typeof HowToPlayRoute
+  '/join': typeof JoinRoute
+  '/privacy': typeof PrivacyRoute
   '/retailers': typeof RetailersRoute
+  '/settings': typeof SettingsRoute
+  '/api/$': typeof ApiSplatRoute
+  '/room/$code': typeof RoomCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ace': typeof AceRoute
+  '/admin': typeof AdminRoute
+  '/create': typeof CreateRoute
+  '/demonstration': typeof DemonstrationRoute
+  '/how-to-play': typeof HowToPlayRoute
+  '/join': typeof JoinRoute
+  '/privacy': typeof PrivacyRoute
   '/retailers': typeof RetailersRoute
+  '/settings': typeof SettingsRoute
+  '/api/$': typeof ApiSplatRoute
+  '/room/$code': typeof RoomCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/retailers'
+  fullPaths:
+    | '/'
+    | '/ace'
+    | '/admin'
+    | '/create'
+    | '/demonstration'
+    | '/how-to-play'
+    | '/join'
+    | '/privacy'
+    | '/retailers'
+    | '/settings'
+    | '/api/$'
+    | '/room/$code'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/retailers'
-  id: '__root__' | '/' | '/retailers'
+  to:
+    | '/'
+    | '/ace'
+    | '/admin'
+    | '/create'
+    | '/demonstration'
+    | '/how-to-play'
+    | '/join'
+    | '/privacy'
+    | '/retailers'
+    | '/settings'
+    | '/api/$'
+    | '/room/$code'
+  id:
+    | '__root__'
+    | '/'
+    | '/ace'
+    | '/admin'
+    | '/create'
+    | '/demonstration'
+    | '/how-to-play'
+    | '/join'
+    | '/privacy'
+    | '/retailers'
+    | '/settings'
+    | '/api/$'
+    | '/room/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AceRoute: typeof AceRoute
+  AdminRoute: typeof AdminRoute
+  CreateRoute: typeof CreateRoute
+  DemonstrationRoute: typeof DemonstrationRoute
+  HowToPlayRoute: typeof HowToPlayRoute
+  JoinRoute: typeof JoinRoute
+  PrivacyRoute: typeof PrivacyRoute
   RetailersRoute: typeof RetailersRoute
+  SettingsRoute: typeof SettingsRoute
+  ApiSplatRoute: typeof ApiSplatRoute
+  RoomCodeRoute: typeof RoomCodeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +195,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ace': {
+      id: '/ace'
+      path: '/ace'
+      fullPath: '/ace'
+      preLoaderRoute: typeof AceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create': {
+      id: '/create'
+      path: '/create'
+      fullPath: '/create'
+      preLoaderRoute: typeof CreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demonstration': {
+      id: '/demonstration'
+      path: '/demonstration'
+      fullPath: '/demonstration'
+      preLoaderRoute: typeof DemonstrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-to-play': {
+      id: '/how-to-play'
+      path: '/how-to-play'
+      fullPath: '/how-to-play'
+      preLoaderRoute: typeof HowToPlayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/retailers': {
       id: '/retailers'
       path: '/retailers'
@@ -65,12 +251,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RetailersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/$': {
+      id: '/api/$'
+      path: '/api/$'
+      fullPath: '/api/$'
+      preLoaderRoute: typeof ApiSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/room/$code': {
+      id: '/room/$code'
+      path: '/room/$code'
+      fullPath: '/room/$code'
+      preLoaderRoute: typeof RoomCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AceRoute: AceRoute,
+  AdminRoute: AdminRoute,
+  CreateRoute: CreateRoute,
+  DemonstrationRoute: DemonstrationRoute,
+  HowToPlayRoute: HowToPlayRoute,
+  JoinRoute: JoinRoute,
+  PrivacyRoute: PrivacyRoute,
   RetailersRoute: RetailersRoute,
+  SettingsRoute: SettingsRoute,
+  ApiSplatRoute: ApiSplatRoute,
+  RoomCodeRoute: RoomCodeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

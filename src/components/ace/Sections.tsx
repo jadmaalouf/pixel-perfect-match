@@ -25,7 +25,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-3 text-cream">
-      <Link to="/" aria-label="ACE home"><Logo className="text-3xl" /></Link>
+      <Link to="/ace" aria-label="ACE home"><Logo className="text-3xl" /></Link>
       <button aria-label="Menu" onClick={() => setOpen(!open)} className="flex flex-col gap-1.5 p-2">
         <span className="h-0.5 w-6 bg-cream" /><span className="h-0.5 w-6 bg-cream" /><span className="h-0.5 w-6 bg-cream" />
       </button>

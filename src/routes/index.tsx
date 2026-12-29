@@ -1,33 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Features, Footer, Header, Hero, Inside, Lineup, Photo, Statement } from "@/components/ace/Sections";
-import { Reviews } from "@/components/ace/Reviews";
+import { Home } from "@/roulette/pages/Home";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ACE — Sriracha Chili Sauce | New Flavours" },
-      { name: "description", content: "ACE Sriracha Chili. Bring the heat, own the taste. Meet the ACE lineup." },
-      { property: "og:title", content: "ACE — Sriracha Chili Sauce" },
-      { property: "og:description", content: "Bring the heat. Own the taste. Meet the ACE lineup." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Privacy Roulette" },
+      {
+        name: "description",
+        content: "A multiplayer guessing game with a cybersecurity awareness lesson.",
+      },
     ],
+    links: [{ rel: "manifest", href: "/manifest.webmanifest" }],
   }),
-  component: Index,
+  component: Home,
 });
-
-function Index() {
-  return (
-    <main>
-      <Header />
-      <Hero />
-      <Lineup />
-      <Statement />
-      <Features />
-      <Photo />
-      <Inside />
-      <Reviews />
-      <Footer />
-    </main>
-  );
-}

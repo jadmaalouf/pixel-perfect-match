@@ -1,0 +1,202 @@
+/* Privacy Roulette design system. Change the tokens here to restyle the whole app. */
+.pr {
+  --pr-purple: #7c3aed;
+  --pr-blue: #2563eb;
+  --pr-pink: #ec4899;
+  --pr-teal: #06b6d4;
+  --pr-gold: #facc15;
+  --pr-navy: #0f172a;
+  --pr-white: #f8fafc;
+  --pr-bg: var(--pr-navy);
+  --pr-text: var(--pr-white);
+  --pr-soft: #b6c2d9;
+  --pr-card: rgb(255 255 255 / 0.08);
+  --pr-line: rgb(255 255 255 / 0.16);
+  --pr-solid: #1a2442;
+  --color-border: var(--pr-line);
+  background: var(--pr-bg);
+  color: var(--pr-text);
+  font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+.pr[data-theme="light"] {
+  --pr-bg: var(--pr-white);
+  --pr-text: var(--pr-navy);
+  --pr-soft: #475569;
+  --pr-card: rgb(255 255 255 / 0.85);
+  --pr-line: rgb(15 23 42 / 0.14);
+  --pr-solid: #ffffff;
+}
+
+.pr-soft {
+  color: var(--pr-soft);
+}
+.pr-card {
+  background: var(--pr-card);
+  border: 1px solid var(--pr-line);
+  border-radius: 1.5rem;
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(14px);
+}
+.pr-solid {
+  background: var(--pr-solid);
+}
+
+.pr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--pr-line);
+  background: var(--pr-card);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    filter 0.12s ease;
+}
+.pr-btn:hover {
+  filter: brightness(1.12);
+}
+.pr-btn:active {
+  transform: scale(0.96);
+}
+.pr-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.pr-btn-primary {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(100deg, #6d28d9, #2563eb);
+}
+.pr-btn-pink {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(100deg, #be185d, #7c3aed);
+}
+.pr-btn-gold {
+  border-color: transparent;
+  color: #0f172a;
+  background: #facc15;
+}
+.pr-btn-danger {
+  border-color: transparent;
+  color: #fff;
+  background: #be123c;
+}
+
+.pr :focus-visible {
+  outline: 3px solid var(--pr-gold);
+  outline-offset: 2px;
+}
+
+.pr-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--pr-line);
+  background: var(--pr-solid);
+  color: var(--pr-text);
+}
+
+.pr-title {
+  background: linear-gradient(95deg, #a78bfa, #f472b6 55%, #facc15);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.pr[data-theme="light"] .pr-title {
+  background-image: linear-gradient(95deg, #6d28d9, #be185d);
+}
+
+.pr-blob {
+  position: fixed;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: pr-drift 14s ease-in-out infinite alternate;
+}
+
+.pr-grid {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--thumb, 140px), 100%), 1fr));
+}
+.pr-tile {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 3px solid transparent;
+  background: var(--pr-solid);
+  cursor: pointer;
+  content-visibility: auto;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+.pr-tile[aria-pressed="true"] {
+  border-color: var(--pr-gold);
+  transform: scale(0.95);
+}
+.pr-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pr-enter {
+  animation: pr-enter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.pr-pop {
+  animation: pr-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.pr-confetti {
+  position: fixed;
+  top: -12px;
+  width: 9px;
+  height: 15px;
+  pointer-events: none;
+  z-index: 60;
+  animation: pr-fall linear forwards;
+}
+
+@keyframes pr-drift {
+  to {
+    transform: translate(5rem, 4rem) scale(1.2);
+  }
+}
+@keyframes pr-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes pr-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes pr-fall {
+  to {
+    transform: translate3d(var(--dx), 105vh, 0) rotate(720deg);
+  }
+}
+
+.pr[data-reduced="true"] *,
+.pr[data-reduced="true"] {
+  animation: none !important;
+  transition: none !important;
+}
+.pr[data-reduced="true"] .pr-confetti {
+  display: none;
+}
