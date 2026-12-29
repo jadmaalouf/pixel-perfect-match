@@ -19,11 +19,16 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-white px-4">
       <div className="max-w-md text-center">
-        <img src="/brand/caloryn-logo.jpg" alt="Caloryn" className="mx-auto mb-6 h-16 w-auto object-contain mix-blend-multiply" />
+        <img
+          src="/brand/caloryn-logo.jpg"
+          alt="Caloryn"
+          className="mx-auto mb-6 h-16 w-auto object-contain mix-blend-multiply"
+        />
         <h1 className="text-6xl font-extrabold text-ink">404</h1>
         <h2 className="mt-4 text-xl font-bold text-ink">We could not find that page</h2>
         <p className="mt-2 text-sm text-ink-soft">
-          The link may be out of date. Your kitchen, meal plan and recipes are still where you left them.
+          The link may be out of date. Your kitchen, meal plan and recipes are still where you left
+          them.
         </p>
         <div className="mt-6">
           <Link

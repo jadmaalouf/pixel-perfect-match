@@ -60,7 +60,10 @@ function substitutionFor(ingredient: string, dishes: Dish[]): string[] {
     labneh: ["Greek yogurt strained overnight", "thick plain yogurt with a pinch of salt"],
     yogurt: ["labneh thinned with a little milk", "plant-based yogurt if dairy is not an issue"],
     butter: ["olive oil for savoury dishes", "ghee"],
-    tahini: ["unsweetened peanut butter only if nuts are safe for you", "sunflower seed paste for a nut-free option"],
+    tahini: [
+      "unsweetened peanut butter only if nuts are safe for you",
+      "sunflower seed paste for a nut-free option",
+    ],
     parsley: ["cilantro", "a mix of mint and parsley"],
     lemon: ["sumac in dressings", "a splash of vinegar"],
     rice: ["bulgur for a quicker cook", "couscous"],
@@ -76,7 +79,9 @@ function substitutionFor(ingredient: string, dishes: Dish[]): string[] {
 }
 
 function dishList(dishes: DishWithSafety[]): string {
-  return dishes.map((dish) => `• ${dish.name} — ${dish.prepMinutes + dish.cookMinutes} min`).join("\n");
+  return dishes
+    .map((dish) => `• ${dish.name} — ${dish.prepMinutes + dish.cookMinutes} min`)
+    .join("\n");
 }
 
 export function answerAssistant(ctx: AssistantContext): AssistantReply {
@@ -114,7 +119,11 @@ export function answerAssistant(ctx: AssistantContext): AssistantReply {
       return {
         reply:
           "I could not find a recipe that matches your kitchen yet. Add a few ingredients in Kitchen — even oil, onions and lentils unlock several dishes.",
-        chips: ["How do I add pantry items?", "Suggest a quick breakfast", "What should I buy first?"],
+        chips: [
+          "How do I add pantry items?",
+          "Suggest a quick breakfast",
+          "What should I buy first?",
+        ],
         sources: ["Caloryn recipe catalogue", "Your pantry"],
         safety,
         dishes: [],
@@ -125,11 +134,17 @@ export function answerAssistant(ctx: AssistantContext): AssistantReply {
         .map(
           (match) =>
             `• ${match.dish.name} — ${match.matchPercent}% of the ingredients are in your kitchen${
-              match.missing.length ? ` (missing: ${match.missing.map((m) => m.name).join(", ")})` : " — nothing missing"
+              match.missing.length
+                ? ` (missing: ${match.missing.map((m) => m.name).join(", ")})`
+                : " — nothing missing"
             }`,
         )
         .join("\n")}\n\nI skip anything that conflicts with your saved allergies.`,
-      chips: ["Add the missing items to my shopping list", "Show me something faster", "Suggest a vegetarian option"],
+      chips: [
+        "Add the missing items to my shopping list",
+        "Show me something faster",
+        "Suggest a vegetarian option",
+      ],
       sources: ["Caloryn recipe catalogue", "Your pantry"],
       safety,
       dishes: top.map((match) => match.dish),
@@ -147,7 +162,9 @@ export function answerAssistant(ctx: AssistantContext): AssistantReply {
       return {
         reply: `Practical swaps for ${about || "that ingredient"}:\n\n${alternatives
           .map((alt) => `• ${alt}`)
-          .join("\n")}\n\nKeep the same quantity unless the texture changes, then adjust gradually.`,
+          .join(
+            "\n",
+          )}\n\nKeep the same quantity unless the texture changes, then adjust gradually.`,
         chips: ["What can I cook with what I have?", "Suggest a different dinner"],
         sources: ["Caloryn recipe substitutions"],
         safety,
@@ -174,7 +191,10 @@ export function answerAssistant(ctx: AssistantContext): AssistantReply {
           .join("\n")}\n\nFull ingredient quantities are on the recipe page.`,
         chips: [`Add ${dish.name} to my meal plan`, "Open the recipe"],
         sources: ["Caloryn recipe catalogue"],
-        safety: [...dish.allergens.length ? [`This recipe contains: ${dish.allergens.join(", ")}.`] : [], ...safety],
+        safety: [
+          ...(dish.allergens.length ? [`This recipe contains: ${dish.allergens.join(", ")}.`] : []),
+          ...safety,
+        ],
         dishes: [safe(dish)],
       };
     }
@@ -240,7 +260,8 @@ export function answerAssistant(ctx: AssistantContext): AssistantReply {
 
     if (!options.length) {
       return {
-        reply: "I do not have a safe option for that meal with your current restrictions. Try adding a cuisine you enjoy in your profile.",
+        reply:
+          "I do not have a safe option for that meal with your current restrictions. Try adding a cuisine you enjoy in your profile.",
         chips: ["Update my preferences", "What can I cook with what I have?"],
         sources: ["Caloryn recipe catalogue"],
         safety,
@@ -276,7 +297,9 @@ export function answerAssistant(ctx: AssistantContext): AssistantReply {
       reply: ctx.restrictions.length
         ? `Your saved restrictions are applied everywhere in Caloryn: recipe suggestions, the planner, scan results and this chat. Currently: ${ctx.restrictions
             .map((r) => `${r.label} (${r.kind})`)
-            .join(", ")}.\n\nWhen an ingredient list is unknown, I treat the dish as unsafe rather than guessing.`
+            .join(
+              ", ",
+            )}.\n\nWhen an ingredient list is unknown, I treat the dish as unsafe rather than guessing.`
         : "You have no saved allergies yet. Add them in Profile → Allergies and intolerances so recipes and suggestions can respect them. Unknown ingredient information is never treated as safe.",
       chips: ["Add an allergy", "Which recipes are safe for me?"],
       sources: ["Your restrictions", "Caloryn safety rules"],

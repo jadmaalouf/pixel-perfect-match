@@ -77,7 +77,8 @@ function KitchenPage() {
 
   const categories = useMemo(() => {
     const seen = new Map<string, string>();
-    for (const item of active) seen.set(item.category, CATEGORY_LABELS[item.category]);
+    for (const item of active)
+      seen.set(item.category, CATEGORY_LABELS[item.category] ?? item.category);
     return [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1]));
   }, [active]);
 

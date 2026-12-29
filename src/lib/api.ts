@@ -47,11 +47,15 @@ const body = (value: unknown) => JSON.stringify(value);
 
 /* ---------------- auth ---------------- */
 export const api = {
-  session: () => request<{ user: SessionPayload["user"] | null } & Partial<SessionPayload>>("/session"),
+  session: () =>
+    request<{ user: SessionPayload["user"] | null } & Partial<SessionPayload>>("/session"),
   login: (email: string, password: string) =>
     request<SessionPayload>("/auth/login", { method: "POST", body: body({ email, password }) }),
   register: (email: string, password: string, name: string) =>
-    request<SessionPayload>("/auth/register", { method: "POST", body: body({ email, password, name }) }),
+    request<SessionPayload>("/auth/register", {
+      method: "POST",
+      body: body({ email, password, name }),
+    }),
   demo: () => request<SessionPayload>("/auth/demo", { method: "POST", body: body({}) }),
   logout: () => request<{ ok: boolean }>("/auth/logout", { method: "POST", body: body({}) }),
 
@@ -62,19 +66,31 @@ export const api = {
       body: body(patch),
     }),
   addRestriction: (restriction: Pick<Restriction, "kind" | "label"> & { notes?: string }) =>
-    request<{ restrictions: Restriction[] }>("/restrictions", { method: "POST", body: body(restriction) }),
+    request<{ restrictions: Restriction[] }>("/restrictions", {
+      method: "POST",
+      body: body(restriction),
+    }),
   removeRestriction: (id: string) =>
     request<{ restrictions: Restriction[] }>(`/restrictions/${id}`, { method: "DELETE" }),
 
   /* ---------------- catalogue ---------------- */
-  catalog: (params: { q?: string; type?: string; category?: string; mealType?: string; cuisine?: string }) => {
+  catalog: (params: {
+    q?: string;
+    type?: string;
+    category?: string;
+    mealType?: string;
+    cuisine?: string;
+  }) => {
     const search = new URLSearchParams();
     Object.entries(params).forEach(([key, value]) => {
       if (value) search.set(key, value);
     });
-    return request<{ dishes: DishWithSafety[]; ingredients: Ingredient[]; products: Product[]; total: number }>(
-      `/catalog?${search.toString()}`,
-    );
+    return request<{
+      dishes: DishWithSafety[];
+      ingredients: Ingredient[];
+      products: Product[];
+      total: number;
+    }>(`/catalog?${search.toString()}`);
   },
   dish: (slug: string) =>
     request<{
@@ -83,8 +99,10 @@ export const api = {
       missing: { name: string; quantity: number; unit: string }[];
       favorite: boolean;
     }>(`/dishes/${slug}`),
-  ingredient: (slug: string) => request<{ ingredient: Ingredient; dishes: DishWithSafety[] }>(`/ingredients/${slug}`),
-  product: (barcode: string) => request<{ product: Product }>(`/products/${encodeURIComponent(barcode)}`),
+  ingredient: (slug: string) =>
+    request<{ ingredient: Ingredient; dishes: DishWithSafety[] }>(`/ingredients/${slug}`),
+  product: (barcode: string) =>
+    request<{ product: Product }>(`/products/${encodeURIComponent(barcode)}`),
 
   /* ---------------- pantry ---------------- */
   pantry: () => request<{ items: PantryItem[] }>("/pantry"),
@@ -92,36 +110,75 @@ export const api = {
     request<{ items: PantryItem[] }>("/pantry", { method: "POST", body: body(item) }),
   updatePantry: (id: string, patch: Partial<PantryItem>) =>
     request<{ items: PantryItem[] }>(`/pantry/${id}`, { method: "PATCH", body: body(patch) }),
-  deletePantry: (id: string) => request<{ items: PantryItem[] }>(`/pantry/${id}`, { method: "DELETE" }),
+  deletePantry: (id: string) =>
+    request<{ items: PantryItem[] }>(`/pantry/${id}`, { method: "DELETE" }),
   consumePantry: (id: string, quantity: number) =>
-    request<{ items: PantryItem[] }>(`/pantry/${id}/consume`, { method: "POST", body: body({ quantity }) }),
+    request<{ items: PantryItem[] }>(`/pantry/${id}/consume`, {
+      method: "POST",
+      body: body({ quantity }),
+    }),
 
   /* ---------------- cook ---------------- */
   cook: () => request<{ matches: CookMatch[] }>("/cook"),
 
   /* ---------------- plan ---------------- */
-  plan: (from: string, to: string) => request<{ meals: PlannedMeal[] }>(`/plan?from=${from}&to=${to}`),
+  plan: (from: string, to: string) =>
+    request<{ meals: PlannedMeal[] }>(`/plan?from=${from}&to=${to}`),
   suggestions: (slot: MealSlot, date: string) =>
-    request<{ suggestions: { dish: DishWithSafety; reason: string; missing: { name: string; quantity: number; unit: string }[] }[] }>(
-      `/plan/suggestions?slot=${slot}&date=${date}`,
-    ),
-  addMeal: (payload: { date: string; slot: MealSlot; dishId: string; servings?: number; note?: string }) =>
-    request<{ meals: PlannedMeal[] }>("/plan/meals", { method: "POST", body: body(payload) }),
-  updateMeal: (id: string, patch: { date?: string; slot?: MealSlot; dishId?: string; servings?: number; status?: string; note?: string }) =>
+    request<{
+      suggestions: {
+        dish: DishWithSafety;
+        reason: string;
+        missing: { name: string; quantity: number; unit: string }[];
+      }[];
+    }>(`/plan/suggestions?slot=${slot}&date=${date}`),
+  addMeal: (payload: {
+    date: string;
+    slot: MealSlot;
+    dishId: string;
+    servings?: number;
+    note?: string;
+  }) => request<{ meals: PlannedMeal[] }>("/plan/meals", { method: "POST", body: body(payload) }),
+  updateMeal: (
+    id: string,
+    patch: {
+      date?: string;
+      slot?: MealSlot;
+      dishId?: string;
+      servings?: number;
+      status?: string;
+      note?: string;
+    },
+  ) =>
     request<{ meals: PlannedMeal[] }>(`/plan/meals/${id}`, { method: "PATCH", body: body(patch) }),
   deleteMeal: (id: string) => request<{ ok: boolean }>(`/plan/meals/${id}`, { method: "DELETE" }),
   generatePlan: (from: string, days: number) =>
-    request<{ created: number; meals: PlannedMeal[] }>("/plan/generate", { method: "POST", body: body({ from, days }) }),
+    request<{ created: number; meals: PlannedMeal[] }>("/plan/generate", {
+      method: "POST",
+      body: body({ from, days }),
+    }),
 
   /* ---------------- shopping ---------------- */
   shopping: () => request<{ lists: ShoppingList[] }>("/shopping"),
   createList: (name: string) =>
     request<{ lists: ShoppingList[] }>("/shopping/lists", { method: "POST", body: body({ name }) }),
-  deleteList: (id: string) => request<{ lists: ShoppingList[] }>(`/shopping/lists/${id}`, { method: "DELETE" }),
-  addShoppingItem: (item: { name: string; quantity?: number; unit?: string; category?: string; listId?: string }) =>
-    request<{ lists: ShoppingList[] }>("/shopping/items", { method: "POST", body: body(item) }),
-  updateShoppingItem: (id: string, patch: { checked?: boolean; name?: string; quantity?: number; unit?: string }) =>
-    request<{ lists: ShoppingList[] }>(`/shopping/items/${id}`, { method: "PATCH", body: body(patch) }),
+  deleteList: (id: string) =>
+    request<{ lists: ShoppingList[] }>(`/shopping/lists/${id}`, { method: "DELETE" }),
+  addShoppingItem: (item: {
+    name: string;
+    quantity?: number;
+    unit?: string;
+    category?: string;
+    listId?: string;
+  }) => request<{ lists: ShoppingList[] }>("/shopping/items", { method: "POST", body: body(item) }),
+  updateShoppingItem: (
+    id: string,
+    patch: { checked?: boolean; name?: string; quantity?: number; unit?: string },
+  ) =>
+    request<{ lists: ShoppingList[] }>(`/shopping/items/${id}`, {
+      method: "PATCH",
+      body: body(patch),
+    }),
   deleteShoppingItem: (id: string) =>
     request<{ lists: ShoppingList[] }>(`/shopping/items/${id}`, { method: "DELETE" }),
   addFromDish: (dishId: string, servings: number) =>
@@ -137,7 +194,10 @@ export const api = {
 
   /* ---------------- scan ---------------- */
   analyze: (payload: { kind: "photo" | "barcode" | "label"; query?: string; barcode?: string }) =>
-    request<{ result: ScanResultPayload }>("/scan/analyze", { method: "POST", body: body(payload) }),
+    request<{ result: ScanResultPayload }>("/scan/analyze", {
+      method: "POST",
+      body: body(payload),
+    }),
   saveScan: (payload: {
     kind: "photo" | "barcode" | "label";
     mode: string;
@@ -148,11 +208,19 @@ export const api = {
     slot?: MealSlot;
     note?: string;
     corrections?: Record<string, unknown>;
-  }) => request<{ ok: boolean; scanId: string }>("/scan/save", { method: "POST", body: body(payload) }),
+  }) =>
+    request<{ ok: boolean; scanId: string }>("/scan/save", { method: "POST", body: body(payload) }),
   scanHistory: () =>
-    request<{ scans: { id: string; kind: string; mode: string; title: string; dishId: string | null; createdAt: string }[] }>(
-      "/scan/history",
-    ),
+    request<{
+      scans: {
+        id: string;
+        kind: string;
+        mode: string;
+        title: string;
+        dishId: string | null;
+        createdAt: string;
+      }[];
+    }>("/scan/history"),
 
   /* ---------------- assistant ---------------- */
   assistant: (message: string) =>
@@ -167,8 +235,14 @@ export const api = {
 
   /* ---------------- journal ---------------- */
   journal: () => request<{ entries: JournalEntry[] }>("/journal"),
-  addJournal: (entry: { title: string; slot?: MealSlot; date?: string; note?: string; dishId?: string; source?: string }) =>
-    request<{ ok: boolean }>("/journal", { method: "POST", body: body(entry) }),
+  addJournal: (entry: {
+    title: string;
+    slot?: MealSlot;
+    date?: string;
+    note?: string;
+    dishId?: string;
+    source?: string;
+  }) => request<{ ok: boolean }>("/journal", { method: "POST", body: body(entry) }),
   deleteJournal: (id: string) => request<{ ok: boolean }>(`/journal/${id}`, { method: "DELETE" }),
 
   /* ---------------- notifications ---------------- */

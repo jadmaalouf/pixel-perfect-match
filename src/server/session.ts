@@ -1,6 +1,14 @@
 import { randomBytes, randomUUID, scryptSync, timingSafeEqual } from "node:crypto";
 
-import type { AllergenTag, Dish, Profile, Restriction, SafetyInfo, SessionPayload, User } from "@/lib/types";
+import type {
+  AllergenTag,
+  Dish,
+  Profile,
+  Restriction,
+  SafetyInfo,
+  SessionPayload,
+  User,
+} from "@/lib/types";
 import { all, get, parseJson, run } from "./db";
 
 export const SESSION_COOKIE = "caloryn_session";
@@ -112,7 +120,14 @@ export function createUser(email: string, password: string, name: string, isDemo
     isDemo ? 1 : 0,
     createdAt,
   );
-  return { id, email: email.trim().toLowerCase(), name: name || "Cook", password_hash: "", is_demo: isDemo ? 1 : 0, created_at: createdAt };
+  return {
+    id,
+    email: email.trim().toLowerCase(),
+    name: name || "Cook",
+    password_hash: "",
+    is_demo: isDemo ? 1 : 0,
+    created_at: createdAt,
+  };
 }
 
 export function checkPassword(row: UserRow, password: string): boolean {
@@ -196,9 +211,7 @@ export function safetyForDish(dish: Dish, restrictions: Restriction[]): SafetyIn
   const tags = allergensForLabels([...allergyLabels, ...avoidLabels]);
   const matched = dish.allergens.filter((tag) => tags.includes(tag));
   const blocked = matched.filter((tag) => {
-    const fromAvoid = avoidLabels.some((label) =>
-      allergensForLabels([label]).includes(tag),
-    );
+    const fromAvoid = avoidLabels.some((label) => allergensForLabels([label]).includes(tag));
     const fromAllergy = allergyLabels.some((label) => allergensForLabels([label]).includes(tag));
     return fromAllergy || (fromAvoid && !fromAllergy);
   });

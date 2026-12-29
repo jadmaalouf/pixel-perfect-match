@@ -38,7 +38,16 @@ export const Route = createFileRoute("/profile")({
   component: ProfilePage,
 });
 
-const CUISINES = ["Lebanese", "Levantine", "Mediterranean", "Italian", "Indian", "Asian", "American", "International"];
+const CUISINES = [
+  "Lebanese",
+  "Levantine",
+  "Mediterranean",
+  "Italian",
+  "Indian",
+  "Asian",
+  "American",
+  "International",
+];
 const EQUIPMENT = ["Stovetop", "Oven", "Grill", "Air fryer", "Microwave", "Pressure cooker"];
 const GOALS = [
   "Discover more food variety",
@@ -55,13 +64,19 @@ function ProfilePage() {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<Partial<Profile>>({});
   const [restrictionLabel, setRestrictionLabel] = useState("");
-  const [restrictionKind, setRestrictionKind] = useState<"allergy" | "intolerance" | "avoid">("allergy");
+  const [restrictionKind, setRestrictionKind] = useState<"allergy" | "intolerance" | "avoid">(
+    "allergy",
+  );
 
   useEffect(() => {
     if (session) setDraft(session.profile);
   }, [session]);
 
-  const notifications = useQuery({ queryKey: ["notifications"], queryFn: api.notifications, enabled: Boolean(session) });
+  const notifications = useQuery({
+    queryKey: ["notifications"],
+    queryFn: api.notifications,
+    enabled: Boolean(session),
+  });
   const unread = notifications.data?.notifications.filter((item) => !item.read).length ?? 0;
 
   const save = useAppMutation(api.updateProfile, {
@@ -90,10 +105,17 @@ function ProfilePage() {
 
   const toggleDraft = (key: "cuisines" | "equipment" | "goals", value: string) => {
     const current = (draft[key] ?? []) as string[];
-    setDraft({ ...draft, [key]: current.includes(value) ? current.filter((item) => item !== value) : [...current, value] });
+    setDraft({
+      ...draft,
+      [key]: current.includes(value)
+        ? current.filter((item) => item !== value)
+        : [...current, value],
+    });
   };
 
-  const initials = (session.profile.displayName || session.user.name || "C").slice(0, 1).toUpperCase();
+  const initials = (session.profile.displayName || session.user.name || "C")
+    .slice(0, 1)
+    .toUpperCase();
 
   return (
     <AppShell>
@@ -105,7 +127,9 @@ function ProfilePage() {
             {initials}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-base font-extrabold text-ink">{session.profile.displayName || session.user.name}</p>
+            <p className="truncate text-base font-extrabold text-ink">
+              {session.profile.displayName || session.user.name}
+            </p>
             <p className="truncate text-xs text-ink-soft">{session.user.email}</p>
             {session.isDemo && (
               <span className="mt-1 inline-block rounded-md bg-surface px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ink-soft">
@@ -139,11 +163,18 @@ function ProfilePage() {
               ["Cuisines", session.profile.cuisines.join(", ") || "None"],
               ["Equipment", session.profile.equipment.join(", ") || "None"],
               ["Goals", session.profile.goals.join(", ") || "None"],
-              ["Meal times", `${session.profile.mealRoutine["breakfast"] ?? "—"} · ${session.profile.mealRoutine["lunch"] ?? "—"} · ${session.profile.mealRoutine["dinner"] ?? "—"}`],
+              [
+                "Meal times",
+                `${session.profile.mealRoutine["breakfast"] ?? "—"} · ${session.profile.mealRoutine["lunch"] ?? "—"} · ${session.profile.mealRoutine["dinner"] ?? "—"}`,
+              ],
             ].map(([label, value]) => (
               <div key={label} className="flex items-start justify-between gap-4 px-4 py-2.5">
-                <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">{label}</span>
-                <span className="max-w-[62%] text-right text-sm font-semibold text-ink">{value}</span>
+                <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">
+                  {label}
+                </span>
+                <span className="max-w-[62%] text-right text-sm font-semibold text-ink">
+                  {value}
+                </span>
               </div>
             ))}
           </Card>
@@ -181,30 +212,48 @@ function ProfilePage() {
                 </Field>
               </div>
               <div>
-                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">Cuisines</p>
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">
+                  Cuisines
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {CUISINES.map((cuisine) => (
-                    <Chip key={cuisine} active={(draft.cuisines ?? []).includes(cuisine)} onClick={() => toggleDraft("cuisines", cuisine)}>
+                    <Chip
+                      key={cuisine}
+                      active={(draft.cuisines ?? []).includes(cuisine)}
+                      onClick={() => toggleDraft("cuisines", cuisine)}
+                    >
                       {cuisine}
                     </Chip>
                   ))}
                 </div>
               </div>
               <div>
-                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">Equipment</p>
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">
+                  Equipment
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {EQUIPMENT.map((item) => (
-                    <Chip key={item} active={(draft.equipment ?? []).includes(item)} onClick={() => toggleDraft("equipment", item)}>
+                    <Chip
+                      key={item}
+                      active={(draft.equipment ?? []).includes(item)}
+                      onClick={() => toggleDraft("equipment", item)}
+                    >
                       {item}
                     </Chip>
                   ))}
                 </div>
               </div>
               <div>
-                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">Goals</p>
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">
+                  Goals
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {GOALS.map((goal) => (
-                    <Chip key={goal} active={(draft.goals ?? []).includes(goal)} onClick={() => toggleDraft("goals", goal)}>
+                    <Chip
+                      key={goal}
+                      active={(draft.goals ?? []).includes(goal)}
+                      onClick={() => toggleDraft("goals", goal)}
+                    >
                       {goal}
                     </Chip>
                   ))}
@@ -218,7 +267,10 @@ function ProfilePage() {
                       className={inputClass}
                       value={draft.mealRoutine?.[slot] ?? ""}
                       onChange={(event) =>
-                        setDraft({ ...draft, mealRoutine: { ...(draft.mealRoutine ?? {}), [slot]: event.target.value } })
+                        setDraft({
+                          ...draft,
+                          mealRoutine: { ...(draft.mealRoutine ?? {}), [slot]: event.target.value },
+                        })
                       }
                     />
                   </Field>
@@ -237,16 +289,22 @@ function ProfilePage() {
         </section>
 
         <section className="mt-6">
-          <SectionHeading title="Allergies and intolerances" hint="Safety data — applied everywhere" />
+          <SectionHeading
+            title="Allergies and intolerances"
+            hint="Safety data — applied everywhere"
+          />
           <div className="space-y-2">
             {session.restrictions.length === 0 && (
               <InfoNote tone="warn">
-                No allergies saved yet. Unknown ingredient information is never treated as safe, but adding your allergies
-                lets Caloryn filter suggestions properly.
+                No allergies saved yet. Unknown ingredient information is never treated as safe, but
+                adding your allergies lets Caloryn filter suggestions properly.
               </InfoNote>
             )}
             {session.restrictions.map((restriction) => (
-              <div key={restriction.id} className="flex items-center gap-2 rounded-xl border border-border bg-white px-3 py-2.5">
+              <div
+                key={restriction.id}
+                className="flex items-center gap-2 rounded-xl border border-border bg-white px-3 py-2.5"
+              >
                 <span className="flex-1 text-sm font-semibold text-ink">{restriction.label}</span>
                 <span className="rounded-md bg-surface px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-ink-soft">
                   {restriction.kind}
@@ -275,7 +333,9 @@ function ProfilePage() {
               <select
                 className="min-h-12 rounded-xl border border-input bg-white px-2 text-xs font-semibold"
                 value={restrictionKind}
-                onChange={(event) => setRestrictionKind(event.target.value as typeof restrictionKind)}
+                onChange={(event) =>
+                  setRestrictionKind(event.target.value as typeof restrictionKind)
+                }
                 aria-label="Restriction type"
               >
                 <option value="allergy">Allergy</option>
@@ -297,8 +357,8 @@ function ProfilePage() {
           </Card>
           <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-relaxed text-ink-soft">
             <X className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
-            Restaurant and packaged-food information can be incomplete. For a serious allergy, always confirm with the
-            provider.
+            Restaurant and packaged-food information can be incomplete. For a serious allergy,
+            always confirm with the provider.
           </p>
         </section>
 
@@ -321,7 +381,9 @@ function ProfilePage() {
                 <item.icon className="size-4 text-brand-600" aria-hidden="true" />
                 <span className="flex-1 text-sm font-semibold text-ink">{item.label}</span>
                 {Boolean(item.badge) && (
-                  <span className="rounded-full bg-brand-500 px-2 py-0.5 text-[10px] font-bold text-white">{item.badge}</span>
+                  <span className="rounded-full bg-brand-500 px-2 py-0.5 text-[10px] font-bold text-white">
+                    {item.badge}
+                  </span>
                 )}
                 <ChevronRight className="size-4 text-ink-soft" aria-hidden="true" />
               </Link>

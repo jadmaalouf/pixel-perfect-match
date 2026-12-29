@@ -134,13 +134,20 @@ function AuthPage() {
                 className="absolute right-1 top-1 flex size-10 items-center justify-center rounded-lg text-ink-soft"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
-                {showPassword ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
+                {showPassword ? (
+                  <EyeOff className="size-4" aria-hidden="true" />
+                ) : (
+                  <Eye className="size-4" aria-hidden="true" />
+                )}
               </button>
             </div>
           </Field>
 
           {error && (
-            <p role="alert" className="rounded-xl bg-destructive/5 px-3 py-2.5 text-xs font-semibold text-destructive">
+            <p
+              role="alert"
+              className="rounded-xl bg-destructive/5 px-3 py-2.5 text-xs font-semibold text-destructive"
+            >
               {error}
             </p>
           )}
@@ -152,7 +159,9 @@ function AuthPage() {
 
         <div className="mt-4 flex items-center gap-3">
           <span className="h-px flex-1 bg-border" />
-          <span className="text-[11px] font-semibold uppercase tracking-wide text-ink-soft">or</span>
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-ink-soft">
+            or
+          </span>
           <span className="h-px flex-1 bg-border" />
         </div>
 

@@ -14,7 +14,10 @@ export function parseDate(date: string): Date {
   return new Date(`${date}T12:00:00`);
 }
 
-export function formatDay(date: string, opts: Intl.DateTimeFormatOptions = { weekday: "short", day: "numeric", month: "short" }): string {
+export function formatDay(
+  date: string,
+  opts: Intl.DateTimeFormatOptions = { weekday: "short", day: "numeric", month: "short" },
+): string {
   return parseDate(date).toLocaleDateString("en-GB", opts);
 }
 

@@ -6,9 +6,7 @@ import { ALLERGEN_LABELS, type AllergenTag, type Nutrition } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export function Screen({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={cn("app-container page-x pb-28 pt-4 md:pt-6", className)}>{children}</div>
-  );
+  return <div className={cn("app-container page-x pb-28 pt-4 md:pt-6", className)}>{children}</div>;
 }
 
 export function PageHeader({
@@ -73,7 +71,9 @@ export function Card({
 }) {
   const Tag = as;
   return (
-    <Tag className={cn("rounded-2xl border border-border bg-white shadow-card", className)}>{children}</Tag>
+    <Tag className={cn("rounded-2xl border border-border bg-white shadow-card", className)}>
+      {children}
+    </Tag>
   );
 }
 
@@ -198,7 +198,10 @@ export function LoadingBlock({ label = "Loading", rows = 3 }: { label?: string; 
     <div className="space-y-3" aria-busy="true" aria-live="polite">
       <span className="sr-only">{label}</span>
       {Array.from({ length: rows }).map((_, index) => (
-        <div key={index} className="flex items-center gap-3 rounded-2xl border border-border bg-white p-3">
+        <div
+          key={index}
+          className="flex items-center gap-3 rounded-2xl border border-border bg-white p-3"
+        >
           <div className="size-16 shrink-0 animate-pulse rounded-xl bg-surface" />
           <div className="flex-1 space-y-2">
             <div className="h-3.5 w-2/3 animate-pulse rounded bg-surface" />
@@ -273,7 +276,9 @@ export function SafetyBanner({
     <div
       className={cn(
         "rounded-xl px-3 py-2 text-xs leading-relaxed",
-        safe ? "bg-amber-50 text-amber-900 ring-1 ring-amber-200" : "bg-destructive/5 text-destructive ring-1 ring-destructive/20",
+        safe
+          ? "bg-amber-50 text-amber-900 ring-1 ring-amber-200"
+          : "bg-destructive/5 text-destructive ring-1 ring-destructive/20",
       )}
     >
       <div className="flex items-start gap-2">
@@ -298,7 +303,8 @@ export function NutritionGrid({ nutrition, note }: { nutrition: Nutrition | null
   if (!nutrition) {
     return (
       <p className="rounded-xl bg-surface px-3 py-3 text-xs text-ink-soft">
-        Nutrition is not available for this record yet. Caloryn does not invent numbers it cannot source.
+        Nutrition is not available for this record yet. Caloryn does not invent numbers it cannot
+        source.
       </p>
     );
   }
@@ -313,7 +319,9 @@ export function NutritionGrid({ nutrition, note }: { nutrition: Nutrition | null
       <div className="grid grid-cols-4 gap-2">
         {items.map((item) => (
           <div key={item.label} className="rounded-xl bg-surface px-2 py-2.5 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-soft">{item.label}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-soft">
+              {item.label}
+            </p>
             <p className="mt-0.5 text-sm font-extrabold text-ink">{item.value}</p>
           </div>
         ))}
@@ -326,7 +334,13 @@ export function NutritionGrid({ nutrition, note }: { nutrition: Nutrition | null
   );
 }
 
-export function InfoNote({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "brand" | "warn" }) {
+export function InfoNote({
+  children,
+  tone = "neutral",
+}: {
+  children: ReactNode;
+  tone?: "neutral" | "brand" | "warn";
+}) {
   return (
     <p
       className={cn(
@@ -353,7 +367,9 @@ export function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink-soft">{label}</span>
+      <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink-soft">
+        {label}
+      </span>
       {children}
       {hint && <span className="mt-1 block text-xs text-ink-soft">{hint}</span>}
     </label>
@@ -366,7 +382,9 @@ export const inputClass =
 export function Progress({ value, label }: { value: number; label?: string }) {
   return (
     <div>
-      {label && <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-ink-soft">{label}</p>}
+      {label && (
+        <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-ink-soft">{label}</p>
+      )}
       <div className="h-1.5 overflow-hidden rounded-full bg-surface">
         <div
           className="h-full rounded-full bg-brand-500 transition-[width] duration-300"

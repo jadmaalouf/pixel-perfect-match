@@ -62,7 +62,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [navigate, queryClient]);
 
   return (
-    <SessionContext.Provider value={{ session, loading: query.isLoading, refresh, signOut, applySession }}>
+    <SessionContext.Provider
+      value={{ session, loading: query.isLoading, refresh, signOut, applySession }}
+    >
       {children}
     </SessionContext.Provider>
   );
@@ -100,7 +102,8 @@ export function useAppMutation<TData, TVariables>(
       options?.onSuccess?.(data);
     },
     onError: (error) => {
-      const message = error instanceof ApiError ? error.message : "Something went wrong. Try again.";
+      const message =
+        error instanceof ApiError ? error.message : "Something went wrong. Try again.";
       toast.error(message);
     },
   });

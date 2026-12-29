@@ -32,7 +32,8 @@ export const SEED_DISHES: SeedDish[] = [
     aliases: ["manoushe", "manakish", "zaatar bread", "man'oucheh"],
     cuisine: "Lebanese",
     mealTypes: ["breakfast", "snack"],
-    description: "Warm flatbread spread with za'atar and olive oil — the everyday Lebanese morning bite.",
+    description:
+      "Warm flatbread spread with za'atar and olive oil — the everyday Lebanese morning bite.",
     prepMinutes: 20,
     cookMinutes: 8,
     difficulty: "easy",
@@ -51,7 +52,12 @@ export const SEED_DISHES: SeedDish[] = [
       "Press the dough into two rounds, spread the za'atar mix over the top.",
       "Bake at 250 °C for 6–8 minutes until the edges turn golden.",
     ],
-    substitutions: [{ ingredient: "Za'atar blend", alternatives: ["Dried thyme with sesame", "Sumac and olive oil"] }],
+    substitutions: [
+      {
+        ingredient: "Za'atar blend",
+        alternatives: ["Dried thyme with sesame", "Sumac and olive oil"],
+      },
+    ],
     traditional: true,
   },
   {
@@ -116,7 +122,8 @@ export const SEED_DISHES: SeedDish[] = [
     aliases: ["foul", "ful medames", "fava breakfast"],
     cuisine: "Lebanese",
     mealTypes: ["breakfast", "lunch"],
-    description: "Slow-simmered fava beans with garlic, lemon and cumin — a filling start to the day.",
+    description:
+      "Slow-simmered fava beans with garlic, lemon and cumin — a filling start to the day.",
     prepMinutes: 10,
     cookMinutes: 25,
     difficulty: "easy",

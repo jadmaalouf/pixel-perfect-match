@@ -128,28 +128,32 @@ interface PantryRow {
 }
 
 function pantryItems(userId: string): PantryItem[] {
-  return all<PantryRow>("SELECT * FROM pantry_items WHERE user_id = ? ORDER BY name", userId).map((row) => ({
-    id: row.id,
-    ingredientId: row.ingredient_id,
-    name: row.name,
-    quantity: row.quantity,
-    unit: row.unit,
-    location: row.location,
-    category: row.category,
-    imageKey: row.image_key,
-    purchaseDate: row.purchase_date,
-    expiryDate: row.expiry_date,
-    notes: row.notes,
-    status: row.status,
-    createdAt: row.created_at,
-  }));
+  return all<PantryRow>("SELECT * FROM pantry_items WHERE user_id = ? ORDER BY name", userId).map(
+    (row) => ({
+      id: row.id,
+      ingredientId: row.ingredient_id,
+      name: row.name,
+      quantity: row.quantity,
+      unit: row.unit,
+      location: row.location,
+      category: row.category,
+      imageKey: row.image_key,
+      purchaseDate: row.purchase_date,
+      expiryDate: row.expiry_date,
+      notes: row.notes,
+      status: row.status,
+      createdAt: row.created_at,
+    }),
+  );
 }
 
 function pantryLookup(userId: string): { names: Set<string>; ingredientIds: Set<string> } {
   const items = pantryItems(userId).filter((item) => item.status !== "finished");
   return {
     names: new Set(items.map((item) => normalize(item.name))),
-    ingredientIds: new Set(items.map((item) => item.ingredientId).filter((id): id is string => Boolean(id))),
+    ingredientIds: new Set(
+      items.map((item) => item.ingredientId).filter((id): id is string => Boolean(id)),
+    ),
   };
 }
 
@@ -165,7 +169,9 @@ function missingForDish(
     const inPantry =
       lookup.ingredientIds.has(item.ingredientId) ||
       lookup.names.has(name) ||
-      [...lookup.names].some((pantryName) => pantryName.includes(name) || name.includes(pantryName));
+      [...lookup.names].some(
+        (pantryName) => pantryName.includes(name) || name.includes(pantryName),
+      );
     if (inPantry) have.push(item.name);
     else missing.push({ name: item.name, quantity: item.quantity, unit: item.unit });
   }
@@ -187,7 +193,8 @@ function cookMatches(userId: string, restrictions: Restriction[], profile: Profi
     if (missing.length === 0) reasons.push("You have everything for this");
     else if (have.length >= 3) reasons.push(`Uses ${have.length} ingredients you already have`);
     if (profile.cuisines.includes(dish.cuisine)) reasons.push("Matches your saved cuisines");
-    if (safety.matchedAllergens.length === 0 && restrictions.length) reasons.push("No recorded allergen conflict");
+    if (safety.matchedAllergens.length === 0 && restrictions.length)
+      reasons.push("No recorded allergen conflict");
     matches.push({
       dish: { ...dish, safety },
       have,
@@ -196,7 +203,9 @@ function cookMatches(userId: string, restrictions: Restriction[], profile: Profi
       reason: reasons[0] ?? "Uses ingredients from your kitchen",
     });
   }
-  return matches.sort((a, b) => b.matchPercent - a.matchPercent || a.missing.length - b.missing.length);
+  return matches.sort(
+    (a, b) => b.matchPercent - a.matchPercent || a.missing.length - b.missing.length,
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -210,12 +219,18 @@ function slotForTime(profile: Profile): MealSlot {
     const parsed = Number((value ?? "").split(":")[0]);
     return Number.isFinite(parsed) ? parsed : fallback;
   };
-  if (hour < toHour(times["lunch"], 12)) return hour < toHour(times["breakfast"], 9) ? "breakfast" : "lunch";
+  if (hour < toHour(times["lunch"], 12))
+    return hour < toHour(times["breakfast"], 9) ? "breakfast" : "lunch";
   if (hour < toHour(times["dinner"], 19)) return "lunch";
   return "dinner";
 }
 
-function planMeals(userId: string, from: string, to: string, restrictions: Restriction[]): PlannedMeal[] {
+function planMeals(
+  userId: string,
+  from: string,
+  to: string,
+  restrictions: Restriction[],
+): PlannedMeal[] {
   const rows = all<{
     id: string;
     date: string;
@@ -239,11 +254,12 @@ function planMeals(userId: string, from: string, to: string, restrictions: Restr
     if (!dish) continue;
     const safety = safetyForDish(dish, restrictions);
     const { have, missing } = missingForDish(dish, lookup);
-    const reason = missing.length === 0
-      ? "You have everything for this"
-      : have.length >= 3
-        ? `Uses ${have.length} ingredients you have`
-        : `Needs ${missing.length} ingredient${missing.length === 1 ? "" : "s"}`;
+    const reason =
+      missing.length === 0
+        ? "You have everything for this"
+        : have.length >= 3
+          ? `Uses ${have.length} ingredients you have`
+          : `Needs ${missing.length} ingredient${missing.length === 1 ? "" : "s"}`;
     meals.push({
       id: row.id,
       date: row.date,
@@ -267,7 +283,11 @@ function suggestionsFor(
   profile: Profile,
   date: string,
   limit = 8,
-): { dish: DishWithSafety; reason: string; missing: { name: string; quantity: number; unit: string }[] }[] {
+): {
+  dish: DishWithSafety;
+  reason: string;
+  missing: { name: string; quantity: number; unit: string }[];
+}[] {
   const lookup = pantryLookup(userId);
   const recent = new Set(
     all<{ dish_id: string }>(
@@ -306,7 +326,13 @@ function suggestionsFor(
       }
       if (dish.traditional) score += 3;
       if (recent.has(dish.id)) score -= 30;
-      if (disliked.some((item) => normalize(dish.name).includes(item) || dish.ingredients.some((ing) => normalize(ing.name).includes(item)))) {
+      if (
+        disliked.some(
+          (item) =>
+            normalize(dish.name).includes(item) ||
+            dish.ingredients.some((ing) => normalize(ing.name).includes(item)),
+        )
+      ) {
         score -= 45;
       }
       return {
@@ -322,7 +348,13 @@ function suggestionsFor(
   return scored.slice(0, limit).map(({ dish, reason, missing }) => ({ dish, reason, missing }));
 }
 
-function generatePlan(userId: string, restrictions: Restriction[], profile: Profile, from: string, days: number): number {
+function generatePlan(
+  userId: string,
+  restrictions: Restriction[],
+  profile: Profile,
+  from: string,
+  days: number,
+): number {
   let created = 0;
   for (let offset = 0; offset < days; offset += 1) {
     const date = addDays(from, offset);
@@ -375,10 +407,17 @@ function listsFor(userId: string): ShoppingList[] {
 
 function ensureList(userId: string, listId?: string | null): string {
   if (listId) {
-    const existing = get<{ id: string }>("SELECT id FROM shopping_lists WHERE id = ? AND user_id = ?", listId, userId);
+    const existing = get<{ id: string }>(
+      "SELECT id FROM shopping_lists WHERE id = ? AND user_id = ?",
+      listId,
+      userId,
+    );
     if (existing) return existing.id;
   }
-  const existing = get<{ id: string }>("SELECT id FROM shopping_lists WHERE user_id = ? ORDER BY created_at DESC", userId);
+  const existing = get<{ id: string }>(
+    "SELECT id FROM shopping_lists WHERE user_id = ? ORDER BY created_at DESC",
+    userId,
+  );
   if (existing) return existing.id;
   const id = `sl-${crypto.randomUUID()}`;
   run(
@@ -394,7 +433,13 @@ function ensureList(userId: string, listId?: string | null): string {
 function addShoppingItem(
   userId: string,
   listId: string,
-  item: { name: string; quantity: number; unit: string; category: string; ingredientId?: string | null },
+  item: {
+    name: string;
+    quantity: number;
+    unit: string;
+    category: string;
+    ingredientId?: string | null;
+  },
 ): void {
   const existing = get<{ id: string; quantity: number; unit: string }>(
     "SELECT id, quantity, unit FROM shopping_items WHERE user_id = ? AND list_id = ? AND lower(name) = lower(?)",
@@ -403,7 +448,11 @@ function addShoppingItem(
     item.name,
   );
   if (existing && existing.unit === item.unit) {
-    run("UPDATE shopping_items SET quantity = ? WHERE id = ?", existing.quantity + item.quantity, existing.id);
+    run(
+      "UPDATE shopping_items SET quantity = ? WHERE id = ?",
+      existing.quantity + item.quantity,
+      existing.id,
+    );
     return;
   }
   run(
@@ -432,7 +481,9 @@ function notificationsFor(userId: string): AppNotification[] {
   const expiring = pantryItems(userId)
     .filter((item) => item.expiryDate && item.status !== "finished")
     .filter((item) => {
-      const days = Math.ceil((new Date(`${item.expiryDate}T00:00:00Z`).getTime() - Date.now()) / 86_400_000);
+      const days = Math.ceil(
+        (new Date(`${item.expiryDate}T00:00:00Z`).getTime() - Date.now()) / 86_400_000,
+      );
       return days <= 3 && days >= -1;
     })
     .map<AppNotification>((item) => ({
@@ -477,8 +528,7 @@ function seedDemoContent(userId: string) {
   for (const [slug, quantity, unit, location] of DEMO_PANTRY) {
     const ing = bySlug.get(slug);
     if (!ing) continue;
-    const expiry =
-      location === "fridge" ? addDays(today(), slug === "parsley" ? 2 : 6) : null;
+    const expiry = location === "fridge" ? addDays(today(), slug === "parsley" ? 2 : 6) : null;
     run(
       `INSERT INTO pantry_items (id, user_id, ingredient_id, name, quantity, unit, location, category, image_key, purchase_date, expiry_date, notes, status, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 'in-stock', ?)`,
@@ -533,8 +583,18 @@ function seedDemoContent(userId: string) {
   }
 
   const listId = ensureList(userId);
-  addShoppingItem(userId, listId, { name: "Fresh mint", quantity: 1, unit: "bunch", category: "Produce" });
-  addShoppingItem(userId, listId, { name: "Pine nuts", quantity: 100, unit: "g", category: "Nuts & seeds" });
+  addShoppingItem(userId, listId, {
+    name: "Fresh mint",
+    quantity: 1,
+    unit: "bunch",
+    category: "Produce",
+  });
+  addShoppingItem(userId, listId, {
+    name: "Pine nuts",
+    quantity: 100,
+    unit: "g",
+    category: "Nuts & seeds",
+  });
 
   run(
     "INSERT INTO notifications (id, user_id, kind, title, body, read, href, created_at) VALUES (?, ?, 'tip', 'Welcome to Caloryn', 'Your kitchen is stocked with sample ingredients so you can try the planner and scanner right away.', 0, '/kitchen', ?)",
@@ -593,8 +653,10 @@ export async function handleApi(request: Request): Promise<Response> {
         const password = str(body["password"]);
         const name = str(body["name"]).trim();
         if (!email.includes("@")) throw new HttpError(400, "Enter a valid email address");
-        if (password.length < 8) throw new HttpError(400, "Use at least 8 characters for your password");
-        if (findUserByEmail(email)) throw new HttpError(409, "An account with this email already exists");
+        if (password.length < 8)
+          throw new HttpError(400, "Use at least 8 characters for your password");
+        if (findUserByEmail(email))
+          throw new HttpError(409, "An account with this email already exists");
         const user = createUser(email, password, name);
         saveProfile(user.id, { ...DEFAULT_PROFILE, displayName: name });
         const token = createSession(user.id);
@@ -637,7 +699,12 @@ export async function handleApi(request: Request): Promise<Response> {
             isDemo: existing.is_demo === 1,
           });
         }
-        const user = createUser(`guest-${crypto.randomUUID().slice(0, 8)}@caloryn.local`, crypto.randomUUID(), "Guest cook", true);
+        const user = createUser(
+          `guest-${crypto.randomUUID().slice(0, 8)}@caloryn.local`,
+          crypto.randomUUID(),
+          "Guest cook",
+          true,
+        );
         seedDemoContent(user.id);
         const token = createSession(user.id);
         return json(
@@ -687,7 +754,10 @@ export async function handleApi(request: Request): Promise<Response> {
         if (typeof body[key] === "string") (patch as Record<string, unknown>)[key] = body[key];
       }
       for (const key of ["cuisines", "equipment", "goals"] as const) {
-        if (Array.isArray(body[key])) (patch as Record<string, unknown>)[key] = (body[key] as unknown[]).filter((v) => typeof v === "string");
+        if (Array.isArray(body[key]))
+          (patch as Record<string, unknown>)[key] = (body[key] as unknown[]).filter(
+            (v) => typeof v === "string",
+          );
       }
       if (body["mealRoutine"] && typeof body["mealRoutine"] === "object") {
         patch.mealRoutine = body["mealRoutine"] as Record<string, string>;
@@ -703,7 +773,9 @@ export async function handleApi(request: Request): Promise<Response> {
         const body = await readBody(request);
         const label = str(body["label"]).trim();
         if (!label) throw new HttpError(400, "Add what to avoid");
-        const kind = ["allergy", "intolerance", "avoid"].includes(str(body["kind"])) ? str(body["kind"]) : "allergy";
+        const kind = ["allergy", "intolerance", "avoid"].includes(str(body["kind"]))
+          ? str(body["kind"])
+          : "allergy";
         run(
           "INSERT INTO restrictions (id, user_id, kind, label, notes) VALUES (?, ?, ?, ?, ?)",
           `rs-${crypto.randomUUID()}`,
@@ -737,7 +809,15 @@ export async function handleApi(request: Request): Promise<Response> {
           if (mealType && !dish.mealTypes.includes(mealType as MealSlot)) return false;
           if (cuisine && dish.cuisine.toLowerCase() !== cuisine.toLowerCase()) return false;
           if (!q) return true;
-          const haystack = normalize([dish.name, dish.nameAr, dish.cuisine, ...dish.aliases, ...dish.ingredients.map((i) => i.name)].join(" "));
+          const haystack = normalize(
+            [
+              dish.name,
+              dish.nameAr,
+              dish.cuisine,
+              ...dish.aliases,
+              ...dish.ingredients.map((i) => i.name),
+            ].join(" "),
+          );
           return haystack.includes(q);
         })
         .map((dish) => withSafety(dish, restrictions));
@@ -753,9 +833,11 @@ export async function handleApi(request: Request): Promise<Response> {
       const products = all<ProductRow>("SELECT * FROM products ORDER BY brand, name")
         .map(rowToProduct)
         .filter((product) => {
-        if (!q) return true;
-        return normalize([product.name, product.nameAr, product.brand, product.barcode].join(" ")).includes(q);
-      });
+          if (!q) return true;
+          return normalize(
+            [product.name, product.nameAr, product.brand, product.barcode].join(" "),
+          ).includes(q);
+        });
 
       return json({
         dishes: type === "ingredients" || type === "products" ? [] : dishes.slice(0, limit),
@@ -770,10 +852,18 @@ export async function handleApi(request: Request): Promise<Response> {
       const restrictions = user ? getRestrictions(user.id) : [];
       const dish = dishBySlug(segments[1]);
       if (!dish) throw new HttpError(404, "That recipe is not in the catalogue");
-      const lookup = user ? pantryLookup(user.id) : { names: new Set<string>(), ingredientIds: new Set<string>() };
+      const lookup = user
+        ? pantryLookup(user.id)
+        : { names: new Set<string>(), ingredientIds: new Set<string>() };
       const { have, missing } = missingForDish(dish, lookup);
       const favorite = user
-        ? Boolean(get("SELECT 1 FROM favorites WHERE user_id = ? AND item_type = 'dish' AND item_id = ?", user.id, dish.id))
+        ? Boolean(
+            get(
+              "SELECT 1 FROM favorites WHERE user_id = ? AND item_type = 'dish' AND item_id = ?",
+              user.id,
+              dish.id,
+            ),
+          )
         : false;
       return json({ dish: withSafety(dish, restrictions), have, missing, favorite });
     }
@@ -791,7 +881,11 @@ export async function handleApi(request: Request): Promise<Response> {
     }
 
     if (segments[0] === "products" && segments[1] && method === "GET") {
-      const productRow = get<ProductRow>("SELECT * FROM products WHERE barcode = ? OR id = ?", segments[1], segments[1]);
+      const productRow = get<ProductRow>(
+        "SELECT * FROM products WHERE barcode = ? OR id = ?",
+        segments[1],
+        segments[1],
+      );
       if (!productRow) throw new HttpError(404, "No product matches that barcode");
       return json({ product: rowToProduct(productRow) });
     }
@@ -810,7 +904,11 @@ export async function handleApi(request: Request): Promise<Response> {
         let category = str(body["category"], "vegetable") as PantryItem["category"];
         let imageKey = str(body["imageKey"], "produce");
         if (ingredientId) {
-          const row = get<IngredientRow>("SELECT * FROM ingredients WHERE id = ? OR slug = ?", ingredientId, ingredientId);
+          const row = get<IngredientRow>(
+            "SELECT * FROM ingredients WHERE id = ? OR slug = ?",
+            ingredientId,
+            ingredientId,
+          );
           if (row) {
             const ing = rowToIngredient(row);
             name = name || ing.name;
@@ -874,7 +972,10 @@ export async function handleApi(request: Request): Promise<Response> {
           user.id,
         );
         if (!existing) throw new HttpError(404, "That pantry item no longer exists");
-        const remaining = Math.max(0, existing.quantity - num((await readBody(request))["quantity"], existing.quantity));
+        const remaining = Math.max(
+          0,
+          existing.quantity - num((await readBody(request))["quantity"], existing.quantity),
+        );
         run(
           "UPDATE pantry_items SET quantity = ?, status = ? WHERE id = ? AND user_id = ?",
           remaining,
@@ -891,7 +992,9 @@ export async function handleApi(request: Request): Promise<Response> {
       const user = requireUser(request);
       const profile = getProfile(user.id);
       const matches = cookMatches(user.id, getRestrictions(user.id), profile);
-      return json({ matches: matches.slice(0, Math.min(num(url.searchParams.get("limit"), 12), 30)) });
+      return json({
+        matches: matches.slice(0, Math.min(num(url.searchParams.get("limit"), 12), 30)),
+      });
     }
 
     /* ---------------- meal plan ---------------- */
@@ -901,7 +1004,9 @@ export async function handleApi(request: Request): Promise<Response> {
       if (method === "GET" && segments[1] === "suggestions") {
         const slot = (url.searchParams.get("slot") ?? "lunch") as MealSlot;
         const date = url.searchParams.get("date") ?? today();
-        return json({ suggestions: suggestionsFor(user.id, slot, restrictions, getProfile(user.id), date, 10) });
+        return json({
+          suggestions: suggestionsFor(user.id, slot, restrictions, getProfile(user.id), date, 10),
+        });
       }
       if (method === "GET") {
         const from = url.searchParams.get("from") ?? today();
@@ -913,7 +1018,10 @@ export async function handleApi(request: Request): Promise<Response> {
         const from = str(body["from"]) || today();
         const days = Math.min(num(body["days"], 7), 30);
         const created = generatePlan(user.id, restrictions, getProfile(user.id), from, days);
-        return json({ created, meals: planMeals(user.id, from, addDays(from, days - 1), restrictions) });
+        return json({
+          created,
+          meals: planMeals(user.id, from, addDays(from, days - 1), restrictions),
+        });
       }
       if (method === "POST" && segments[1] === "meals") {
         const body = await readBody(request);
@@ -934,15 +1042,22 @@ export async function handleApi(request: Request): Promise<Response> {
           str(body["note"]) || null,
           new Date().toISOString(),
         );
-        return json({ meals: planMeals(user.id, addDays(date, -1), addDays(date, 1), restrictions) }, 201);
+        return json(
+          { meals: planMeals(user.id, addDays(date, -1), addDays(date, 1), restrictions) },
+          201,
+        );
       }
       if (method === "PATCH" && segments[1] === "meals" && segments[2]) {
         const body = await readBody(request);
-        const existing = get<{ id: string; date: string; slot: string; dish_id: string; servings: number; status: string; note: string | null }>(
-          "SELECT * FROM planned_meals WHERE id = ? AND user_id = ?",
-          segments[2],
-          user.id,
-        );
+        const existing = get<{
+          id: string;
+          date: string;
+          slot: string;
+          dish_id: string;
+          servings: number;
+          status: string;
+          note: string | null;
+        }>("SELECT * FROM planned_meals WHERE id = ? AND user_id = ?", segments[2], user.id);
         if (!existing) throw new HttpError(404, "That planned meal is no longer here");
         run(
           "UPDATE planned_meals SET date = ?, slot = ?, dish_id = ?, servings = ?, status = ?, note = ? WHERE id = ? AND user_id = ?",
@@ -955,7 +1070,14 @@ export async function handleApi(request: Request): Promise<Response> {
           existing.id,
           user.id,
         );
-        return json({ meals: planMeals(user.id, addDays(existing.date, -1), addDays(existing.date, 1), restrictions) });
+        return json({
+          meals: planMeals(
+            user.id,
+            addDays(existing.date, -1),
+            addDays(existing.date, 1),
+            restrictions,
+          ),
+        });
       }
       if (method === "DELETE" && segments[1] === "meals" && segments[2]) {
         run("DELETE FROM planned_meals WHERE id = ? AND user_id = ?", segments[2], user.id);
@@ -1000,11 +1122,13 @@ export async function handleApi(request: Request): Promise<Response> {
       }
       if (method === "PATCH" && segments[1] === "items" && segments[2]) {
         const body = await readBody(request);
-        const existing = get<{ id: string; name: string; quantity: number; unit: string; checked: number }>(
-          "SELECT * FROM shopping_items WHERE id = ? AND user_id = ?",
-          segments[2],
-          user.id,
-        );
+        const existing = get<{
+          id: string;
+          name: string;
+          quantity: number;
+          unit: string;
+          checked: number;
+        }>("SELECT * FROM shopping_items WHERE id = ? AND user_id = ?", segments[2], user.id);
         if (!existing) throw new HttpError(404, "That item is no longer on the list");
         run(
           "UPDATE shopping_items SET checked = ?, name = ?, quantity = ?, unit = ? WHERE id = ? AND user_id = ?",
@@ -1032,7 +1156,10 @@ export async function handleApi(request: Request): Promise<Response> {
         const { missing } = missingForDish(dish, lookup);
         const added: string[] = [];
         for (const item of missing) {
-          const ingredient = get<IngredientRow>("SELECT * FROM ingredients WHERE name = ?", item.name);
+          const ingredient = get<IngredientRow>(
+            "SELECT * FROM ingredients WHERE name = ?",
+            item.name,
+          );
           addShoppingItem(user.id, listId, {
             name: item.name,
             quantity: Math.max(1, Math.round(item.quantity * factor)),
@@ -1053,10 +1180,16 @@ export async function handleApi(request: Request): Promise<Response> {
         const added = new Set<string>();
         for (const meal of meals) {
           for (const item of meal.missing) {
-            const ingredient = get<IngredientRow>("SELECT * FROM ingredients WHERE name = ?", item.name);
+            const ingredient = get<IngredientRow>(
+              "SELECT * FROM ingredients WHERE name = ?",
+              item.name,
+            );
             addShoppingItem(user.id, listId, {
               name: item.name,
-              quantity: Math.max(1, Math.round(item.quantity * (meal.servings / meal.dish.servings))),
+              quantity: Math.max(
+                1,
+                Math.round(item.quantity * (meal.servings / meal.dish.servings)),
+              ),
               unit: item.unit,
               category: ingredient ? categoryLabel(ingredient.category) : "Other",
               ingredientId: ingredient?.id ?? null,
@@ -1229,7 +1362,10 @@ export async function handleApi(request: Request): Promise<Response> {
           products: rows
             .filter((row) => row.item_type === "product")
             .map((row) => {
-              const productRow = get<ProductRow>("SELECT * FROM products WHERE id = ?", row.item_id);
+              const productRow = get<ProductRow>(
+                "SELECT * FROM products WHERE id = ?",
+                row.item_id,
+              );
               return productRow ? rowToProduct(productRow) : undefined;
             })
             .filter((product): product is Product => Boolean(product)),
@@ -1272,7 +1408,10 @@ export async function handleApi(request: Request): Promise<Response> {
           nutrition: string | null;
           source: JournalEntry["source"];
           created_at: string;
-        }>("SELECT * FROM journal_entries WHERE user_id = ? ORDER BY date DESC, created_at DESC LIMIT 60", user.id);
+        }>(
+          "SELECT * FROM journal_entries WHERE user_id = ? ORDER BY date DESC, created_at DESC LIMIT 60",
+          user.id,
+        );
         return json({
           entries: rows.map<JournalEntry>((row) => ({
             id: row.id,
@@ -1357,7 +1496,12 @@ export async function handleApi(request: Request): Promise<Response> {
           profile: getProfile(user.id),
           restrictions: getRestrictions(user.id),
           pantry: pantryItems(user.id),
-          plan: planMeals(user.id, addDays(today(), -365), addDays(today(), 365), getRestrictions(user.id)),
+          plan: planMeals(
+            user.id,
+            addDays(today(), -365),
+            addDays(today(), 365),
+            getRestrictions(user.id),
+          ),
           shopping: listsFor(user.id),
           notifications: notificationsFor(user.id),
         });
@@ -1402,7 +1546,9 @@ export async function handleApi(request: Request): Promise<Response> {
 function cookSearch(query: string): Dish[] {
   const normalized = normalize(query);
   return allDishes().filter((dish) => {
-    const haystack = normalize([dish.name, dish.nameAr, ...dish.aliases, ...dish.ingredients.map((i) => i.name)].join(" "));
+    const haystack = normalize(
+      [dish.name, dish.nameAr, ...dish.aliases, ...dish.ingredients.map((i) => i.name)].join(" "),
+    );
     return haystack.includes(normalized);
   });
 }

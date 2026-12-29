@@ -1,13 +1,5 @@
 export type AllergenTag =
-  | "gluten"
-  | "dairy"
-  | "egg"
-  | "nuts"
-  | "peanut"
-  | "sesame"
-  | "fish"
-  | "shellfish"
-  | "soy";
+  "gluten" | "dairy" | "egg" | "nuts" | "peanut" | "sesame" | "fish" | "shellfish" | "soy";
 
 export const ALLERGEN_LABELS: Record<AllergenTag, string> = {
   gluten: "Gluten",

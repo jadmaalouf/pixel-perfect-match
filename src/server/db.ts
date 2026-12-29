@@ -2,7 +2,14 @@ import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 
-import type { AllergenTag, Dish, DishIngredient, Ingredient, Nutrition, Product } from "@/lib/types";
+import type {
+  AllergenTag,
+  Dish,
+  DishIngredient,
+  Ingredient,
+  Nutrition,
+  Product,
+} from "@/lib/types";
 import { SEED_INGREDIENTS } from "./seed-ingredients";
 import { SEED_DISHES } from "./seed-dishes";
 import { SEED_PRODUCTS } from "./seed-products";
@@ -256,8 +263,7 @@ function addNutrition(a: Nutrition, b: Nutrition): Nutrition {
 
 function seed(instance: DatabaseSync) {
   const row = instance.prepare("SELECT value FROM meta WHERE key = 'seed_version'").get() as
-    | { value?: string }
-    | undefined;
+    { value?: string } | undefined;
   if (row?.value === SEED_VERSION) return;
 
   const ingredients: Ingredient[] = SEED_INGREDIENTS.map((seedItem) => {
@@ -291,19 +297,29 @@ function seed(instance: DatabaseSync) {
   const bySlug = new Map(ingredients.map((ing) => [ing.slug, ing]));
 
   const dishes: Dish[] = SEED_DISHES.map((seedDish) => {
-    const ingredientsWithIds: DishIngredient[] = seedDish.ingredients.map(([slug, quantity, unit, optional]) => {
-      const ing = bySlug.get(slug);
-      return {
-        ingredientId: ing?.id ?? `ing-${slug}`,
-        name: ing?.name ?? slug,
-        quantity,
-        unit,
-        ...(optional ? { optional: true } : {}),
-      };
-    });
+    const ingredientsWithIds: DishIngredient[] = seedDish.ingredients.map(
+      ([slug, quantity, unit, optional]) => {
+        const ing = bySlug.get(slug);
+        return {
+          ingredientId: ing?.id ?? `ing-${slug}`,
+          name: ing?.name ?? slug,
+          quantity,
+          unit,
+          ...(optional ? { optional: true } : {}),
+        };
+      },
+    );
 
     const allergenSet = new Set<AllergenTag>();
-    let total: Nutrition = { energyKcal: 0, proteinG: 0, carbsG: 0, fatG: 0, fiberG: 0, sugarG: 0, sodiumMg: 0 };
+    let total: Nutrition = {
+      energyKcal: 0,
+      proteinG: 0,
+      carbsG: 0,
+      fatG: 0,
+      fiberG: 0,
+      sugarG: 0,
+      sodiumMg: 0,
+    };
     for (const item of ingredientsWithIds) {
       const seedIngredient = SEED_INGREDIENTS.find((s) => `ing-${s.slug}` === item.ingredientId);
       const ing = seedIngredient ? bySlug.get(seedIngredient.slug) : undefined;

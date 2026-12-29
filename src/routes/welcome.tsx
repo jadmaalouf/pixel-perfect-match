@@ -13,7 +13,10 @@ export const Route = createFileRoute("/welcome")({
   head: () => ({
     meta: [
       { title: "Welcome to Caloryn" },
-      { name: "description", content: "Understand your food, plan flexible meals and cook with what you already have." },
+      {
+        name: "description",
+        content: "Understand your food, plan flexible meals and cook with what you already have.",
+      },
     ],
   }),
   component: WelcomePage,
@@ -51,8 +54,8 @@ function WelcomePage() {
             Cook with what you have.
           </h1>
           <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-ink-soft">
-            Caloryn helps you plan flexible meals, scan food, keep track of your kitchen and learn what is on your
-            plate — in plain language.
+            Caloryn helps you plan flexible meals, scan food, keep track of your kitchen and learn
+            what is on your plate — in plain language.
           </p>
         </div>
 
@@ -75,7 +78,10 @@ function WelcomePage() {
             { icon: Camera, text: "Scan a meal, a barcode or a nutrition label" },
             { icon: Sparkles, text: "Ask for swaps and ideas that respect your allergies" },
           ].map((item) => (
-            <li key={item.text} className="flex items-start gap-3 rounded-2xl bg-surface px-3.5 py-3">
+            <li
+              key={item.text}
+              className="flex items-start gap-3 rounded-2xl bg-surface px-3.5 py-3"
+            >
               <item.icon className="mt-0.5 size-4 shrink-0 text-brand-600" aria-hidden="true" />
               <span className="text-sm leading-snug text-ink">{item.text}</span>
             </li>
@@ -100,8 +106,8 @@ function WelcomePage() {
           <p className="mt-4 flex items-start justify-center gap-1.5 text-center text-[11px] leading-relaxed text-ink-soft">
             <ShieldCheck className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
             <span>
-              We ask only for what personalises your food suggestions. No medical promises, no body analysis — and
-              you can export or delete your data at any time.
+              We ask only for what personalises your food suggestions. No medical promises, no body
+              analysis — and you can export or delete your data at any time.
             </span>
           </p>
         </div>

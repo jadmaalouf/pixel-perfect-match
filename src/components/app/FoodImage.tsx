@@ -130,7 +130,14 @@ export function FoodImage({ imageKey, alt, className, rounded = "xl" }: FoodImag
   const dark = art?.dark ?? "#a8b4a0";
   const accent = art?.accent ?? "#e8efe2";
 
-  const radius = rounded === "full" ? "9999px" : rounded === "none" ? "0" : rounded === "lg" ? "0.75rem" : "1rem";
+  const radius =
+    rounded === "full"
+      ? "9999px"
+      : rounded === "none"
+        ? "0"
+        : rounded === "lg"
+          ? "0.75rem"
+          : "1rem";
 
   return (
     <div
@@ -174,7 +181,15 @@ export function FoodImage({ imageKey, alt, className, rounded = "xl" }: FoodImag
         {shape === "round" && (
           <g>
             <circle cx="50" cy="52" r="26" fill={`url(#${g("body")})`} />
-            <ellipse cx="40" cy="41" rx="9" ry="6.5" fill="#ffffff" opacity="0.35" transform="rotate(-24 40 41)" />
+            <ellipse
+              cx="40"
+              cy="41"
+              rx="9"
+              ry="6.5"
+              fill="#ffffff"
+              opacity="0.35"
+              transform="rotate(-24 40 41)"
+            />
             {art?.leaf && (
               <>
                 <path d="M50 27c0-6 4-10 9-11 0 6-3 10-9 11z" fill={`url(#${g("accent")})`} />
@@ -204,7 +219,13 @@ export function FoodImage({ imageKey, alt, className, rounded = "xl" }: FoodImag
               d="M50 82c-20-8-28-24-24-40 3-13 15-22 28-24 6 12 8 26 2 38-4 9-3 17-6 26z"
               fill={`url(#${g("body")})`}
             />
-            <path d="M50 82c-2-16-1-32 6-46" stroke={dark} strokeWidth="2.4" fill="none" strokeLinecap="round" />
+            <path
+              d="M50 82c-2-16-1-32 6-46"
+              stroke={dark}
+              strokeWidth="2.4"
+              fill="none"
+              strokeLinecap="round"
+            />
             <path d="M50 58c-7-3-11-8-12-14 6 1 11 6 12 14z" fill={dark} opacity="0.55" />
             <path d="M52 44c6-3 9-8 9-14-6 2-9 7-9 14z" fill="#ffffff" opacity="0.28" />
           </g>
@@ -225,7 +246,13 @@ export function FoodImage({ imageKey, alt, className, rounded = "xl" }: FoodImag
           <g>
             <ellipse cx="50" cy="58" rx="32" ry="20" fill={`url(#${g("body")})`} />
             <ellipse cx="50" cy="54" rx="26" ry="15" fill={accent} opacity="0.55" />
-            <path d="M32 50c6-4 12-5 18-5s12 1 18 5" stroke={dark} strokeWidth="2" fill="none" opacity="0.5" />
+            <path
+              d="M32 50c6-4 12-5 18-5s12 1 18 5"
+              stroke={dark}
+              strokeWidth="2"
+              fill="none"
+              opacity="0.5"
+            />
             <ellipse cx="40" cy="46" rx="7" ry="3.4" fill="#ffffff" opacity="0.35" />
           </g>
         )}
@@ -251,27 +278,73 @@ export function FoodImage({ imageKey, alt, className, rounded = "xl" }: FoodImag
 
         {shape === "egg" && (
           <g>
-            <path d="M50 22c13 0 22 17 22 30 0 13-10 22-22 22s-22-9-22-22c0-13 9-30 22-30z" fill={`url(#${g("body")})`} />
+            <path
+              d="M50 22c13 0 22 17 22 30 0 13-10 22-22 22s-22-9-22-22c0-13 9-30 22-30z"
+              fill={`url(#${g("body")})`}
+            />
             <circle cx="50" cy="54" r="10" fill={`url(#${g("accent")})`} />
-            <ellipse cx="42" cy="38" rx="6" ry="8" fill="#ffffff" opacity="0.4" transform="rotate(-18 42 38)" />
+            <ellipse
+              cx="42"
+              cy="38"
+              rx="6"
+              ry="8"
+              fill="#ffffff"
+              opacity="0.4"
+              transform="rotate(-18 42 38)"
+            />
           </g>
         )}
 
         {shape === "meat" && (
           <g>
-            <path d="M28 62c-6-10-2-24 10-30 13-6 27-1 32 10 5 12-2 24-14 28-11 4-23 1-28-8z" fill={`url(#${g("body")})`} />
-            <path d="M36 56c-3-6 0-14 7-18" stroke={accent} strokeWidth="3" fill="none" opacity="0.65" strokeLinecap="round" />
-            <path d="M48 60c-2-5 0-10 5-13" stroke={accent} strokeWidth="3" fill="none" opacity="0.5" strokeLinecap="round" />
-            <ellipse cx="40" cy="42" rx="7" ry="4" fill="#ffffff" opacity="0.22" transform="rotate(-20 40 42)" />
+            <path
+              d="M28 62c-6-10-2-24 10-30 13-6 27-1 32 10 5 12-2 24-14 28-11 4-23 1-28-8z"
+              fill={`url(#${g("body")})`}
+            />
+            <path
+              d="M36 56c-3-6 0-14 7-18"
+              stroke={accent}
+              strokeWidth="3"
+              fill="none"
+              opacity="0.65"
+              strokeLinecap="round"
+            />
+            <path
+              d="M48 60c-2-5 0-10 5-13"
+              stroke={accent}
+              strokeWidth="3"
+              fill="none"
+              opacity="0.5"
+              strokeLinecap="round"
+            />
+            <ellipse
+              cx="40"
+              cy="42"
+              rx="7"
+              ry="4"
+              fill="#ffffff"
+              opacity="0.22"
+              transform="rotate(-20 40 42)"
+            />
           </g>
         )}
 
         {shape === "fish" && (
           <g>
-            <path d="M24 52c9-13 26-19 40-13 6 2 9 6 12 11-3 5-6 9-12 11-14 6-31 0-40-9z" fill={`url(#${g("body")})`} />
+            <path
+              d="M24 52c9-13 26-19 40-13 6 2 9 6 12 11-3 5-6 9-12 11-14 6-31 0-40-9z"
+              fill={`url(#${g("body")})`}
+            />
             <path d="M76 50l12-10v24z" fill={dark} />
             <circle cx="38" cy="47" r="2.6" fill="#1b1f1b" opacity="0.7" />
-            <path d="M46 46c8-2 15-1 20 2" stroke={accent} strokeWidth="2.4" fill="none" opacity="0.7" strokeLinecap="round" />
+            <path
+              d="M46 46c8-2 15-1 20 2"
+              stroke={accent}
+              strokeWidth="2.4"
+              fill="none"
+              opacity="0.7"
+              strokeLinecap="round"
+            />
           </g>
         )}
 
@@ -281,15 +354,34 @@ export function FoodImage({ imageKey, alt, className, rounded = "xl" }: FoodImag
             <path d="M36 46h28l-3 26a5 5 0 0 1-5 4H44a5 5 0 0 1-5-4z" fill={`url(#${g("body")})`} />
             <ellipse cx="50" cy="46" rx="14" ry="4" fill={accent} opacity="0.9" />
             <rect x="38" y="54" width="5" height="18" rx="2.5" fill="#ffffff" opacity="0.35" />
-            <path d="M69 46c8 0 8 12 0 12" stroke={`url(#${g("rim")})`} strokeWidth="4" fill="none" />
+            <path
+              d="M69 46c8 0 8 12 0 12"
+              stroke={`url(#${g("rim")})`}
+              strokeWidth="4"
+              fill="none"
+            />
           </g>
         )}
 
         {shape === "nuts" && (
           <g>
             <ellipse cx="50" cy="64" rx="26" ry="10" fill={`url(#${g("shadow")})`} />
-            <ellipse cx="38" cy="58" rx="10" ry="12" fill={`url(#${g("body")})`} transform="rotate(-18 38 58)" />
-            <ellipse cx="58" cy="54" rx="10" ry="12" fill={`url(#${g("dark")})`} transform="rotate(14 58 54)" />
+            <ellipse
+              cx="38"
+              cy="58"
+              rx="10"
+              ry="12"
+              fill={`url(#${g("body")})`}
+              transform="rotate(-18 38 58)"
+            />
+            <ellipse
+              cx="58"
+              cy="54"
+              rx="10"
+              ry="12"
+              fill={`url(#${g("dark")})`}
+              transform="rotate(14 58 54)"
+            />
             <ellipse cx="49" cy="44" rx="9" ry="11" fill={`url(#${g("body")})`} />
             <path d="M49 34v20" stroke={accent} strokeWidth="1.6" opacity="0.6" />
             <ellipse cx="45" cy="40" rx="3" ry="4" fill="#ffffff" opacity="0.3" />
@@ -319,7 +411,13 @@ export function FoodImage({ imageKey, alt, className, rounded = "xl" }: FoodImag
             <path d="M28 54h32l12 8-32 12-12-8z" fill={`url(#${g("body")})`} />
             <path d="M28 54l12 8v10l-12-8z" fill={dark} opacity="0.85" />
             <path d="M40 62l32-12v10l-32 12z" fill={accent} opacity="0.9" />
-            <path d="M44 52h20" stroke="#ffffff" strokeWidth="2" opacity="0.5" strokeLinecap="round" />
+            <path
+              d="M44 52h20"
+              stroke="#ffffff"
+              strokeWidth="2"
+              opacity="0.5"
+              strokeLinecap="round"
+            />
           </g>
         )}
 
@@ -344,8 +442,17 @@ export function FoodImage({ imageKey, alt, className, rounded = "xl" }: FoodImag
 
         {shape === "pastry" && (
           <g>
-            <path d="M28 60c0-14 10-24 22-24s22 10 22 24c0 8-10 12-22 12s-22-4-22-12z" fill={`url(#${g("body")})`} />
-            <path d="M34 56c4-8 10-12 16-12s12 4 16 12" stroke={accent} strokeWidth="3" fill="none" opacity="0.8" />
+            <path
+              d="M28 60c0-14 10-24 22-24s22 10 22 24c0 8-10 12-22 12s-22-4-22-12z"
+              fill={`url(#${g("body")})`}
+            />
+            <path
+              d="M34 56c4-8 10-12 16-12s12 4 16 12"
+              stroke={accent}
+              strokeWidth="3"
+              fill="none"
+              opacity="0.8"
+            />
             <circle cx="50" cy="44" r="3" fill={dark} opacity="0.5" />
             <ellipse cx="40" cy="52" rx="7" ry="3.4" fill="#ffffff" opacity="0.3" />
           </g>

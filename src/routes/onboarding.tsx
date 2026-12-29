@@ -25,7 +25,16 @@ export const Route = createFileRoute("/onboarding")({
   component: OnboardingPage,
 });
 
-const CUISINES = ["Lebanese", "Levantine", "Mediterranean", "Italian", "Indian", "Asian", "American", "International"];
+const CUISINES = [
+  "Lebanese",
+  "Levantine",
+  "Mediterranean",
+  "Italian",
+  "Indian",
+  "Asian",
+  "American",
+  "International",
+];
 const EQUIPMENT = ["Stovetop", "Oven", "Grill", "Air fryer", "Microwave", "Pressure cooker"];
 const GOALS = [
   "Discover more food variety",
@@ -49,7 +58,19 @@ const COMMON_RESTRICTIONS = [
   { label: "No pork", kind: "avoid" as const },
   { label: "Very spicy food", kind: "avoid" as const },
 ];
-const COUNTRIES = ["Lebanon", "Syria", "Jordan", "Palestine", "Egypt", "United Arab Emirates", "Saudi Arabia", "France", "United Kingdom", "United States", "Other"];
+const COUNTRIES = [
+  "Lebanon",
+  "Syria",
+  "Jordan",
+  "Palestine",
+  "Egypt",
+  "United Arab Emirates",
+  "Saudi Arabia",
+  "France",
+  "United Kingdom",
+  "United States",
+  "Other",
+];
 
 const TOTAL_STEPS = 5;
 
@@ -82,20 +103,29 @@ function OnboardingPage() {
 
   const toggle = (key: "cuisines" | "equipment" | "goals", value: string) => {
     const current = profile[key] ?? [];
-    patch({ [key]: current.includes(value) ? current.filter((item) => item !== value) : [...current, value] } as Partial<Profile>);
+    patch({
+      [key]: current.includes(value)
+        ? current.filter((item) => item !== value)
+        : [...current, value],
+    } as Partial<Profile>);
   };
 
   const addRestriction = (label: string, kind: "allergy" | "intolerance" | "avoid") => {
     const trimmed = label.trim();
     if (!trimmed) return;
     if (restrictions.some((item) => item.label.toLowerCase() === trimmed.toLowerCase())) return;
-    setRestrictions((current) => [...current, { id: `local-${trimmed}`, kind, label: trimmed, notes: null }]);
+    setRestrictions((current) => [
+      ...current,
+      { id: `local-${trimmed}`, kind, label: trimmed, notes: null },
+    ]);
     setCustomLabel("");
   };
 
   const finish = useMutation({
     mutationFn: async () => {
-      const existing = new Set((session?.restrictions ?? []).map((item) => item.label.toLowerCase()));
+      const existing = new Set(
+        (session?.restrictions ?? []).map((item) => item.label.toLowerCase()),
+      );
       for (const restriction of restrictions) {
         if (restriction.id.startsWith("local-") && !existing.has(restriction.label.toLowerCase())) {
           await api.addRestriction({ kind: restriction.kind, label: restriction.label });
@@ -148,7 +178,9 @@ function OnboardingPage() {
         {step === 1 && (
           <section className="animate-fade-up">
             <h1 className="text-2xl font-extrabold text-ink">A little about you</h1>
-            <p className="mt-1.5 text-sm text-ink-soft">Only what helps personalise food suggestions.</p>
+            <p className="mt-1.5 text-sm text-ink-soft">
+              Only what helps personalise food suggestions.
+            </p>
             <div className="mt-5 space-y-4">
               <Field label="Display name (optional)">
                 <input
@@ -159,10 +191,16 @@ function OnboardingPage() {
                 />
               </Field>
               <div>
-                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">Country or region</p>
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">
+                  Country or region
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {COUNTRIES.slice(0, 6).map((country) => (
-                    <Chip key={country} active={profile.country === country} onClick={() => patch({ country })}>
+                    <Chip
+                      key={country}
+                      active={profile.country === country}
+                      onClick={() => patch({ country })}
+                    >
                       {country}
                     </Chip>
                   ))}
@@ -182,41 +220,67 @@ function OnboardingPage() {
                 </select>
               </div>
               <div>
-                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">Preferred language</p>
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">
+                  Preferred language
+                </p>
                 <div className="flex gap-2">
-                  <Chip active={profile.language === "en"} onClick={() => patch({ language: "en" })}>
+                  <Chip
+                    active={profile.language === "en"}
+                    onClick={() => patch({ language: "en" })}
+                  >
                     English
                   </Chip>
-                  <Chip active={profile.language === "ar"} onClick={() => patch({ language: "ar" })}>
+                  <Chip
+                    active={profile.language === "ar"}
+                    onClick={() => patch({ language: "ar" })}
+                  >
                     العربية
                   </Chip>
                 </div>
-                <p className="mt-1.5 text-xs text-ink-soft">Arabic interface support is being prepared; food names already include Arabic.</p>
+                <p className="mt-1.5 text-xs text-ink-soft">
+                  Arabic interface support is being prepared; food names already include Arabic.
+                </p>
               </div>
               <div>
-                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">Who are you cooking for?</p>
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">
+                  Who are you cooking for?
+                </p>
                 <div className="flex flex-wrap gap-2">
-                  {([
-                    ["individual", "Just me"],
-                    ["couple", "Two of us"],
-                    ["family", "Family"],
-                    ["other", "Other"],
-                  ] as const).map(([value, label]) => (
-                    <Chip key={value} active={profile.household === value} onClick={() => patch({ household: value })}>
+                  {(
+                    [
+                      ["individual", "Just me"],
+                      ["couple", "Two of us"],
+                      ["family", "Family"],
+                      ["other", "Other"],
+                    ] as const
+                  ).map(([value, label]) => (
+                    <Chip
+                      key={value}
+                      active={profile.household === value}
+                      onClick={() => patch({ household: value })}
+                    >
                       {label}
                     </Chip>
                   ))}
                 </div>
               </div>
               <div>
-                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">How comfortable are you in the kitchen?</p>
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">
+                  How comfortable are you in the kitchen?
+                </p>
                 <div className="flex flex-wrap gap-2">
-                  {([
-                    ["beginner", "Beginner"],
-                    ["comfortable", "Comfortable"],
-                    ["confident", "Confident"],
-                  ] as const).map(([value, label]) => (
-                    <Chip key={value} active={profile.cookingSkill === value} onClick={() => patch({ cookingSkill: value })}>
+                  {(
+                    [
+                      ["beginner", "Beginner"],
+                      ["comfortable", "Comfortable"],
+                      ["confident", "Confident"],
+                    ] as const
+                  ).map(([value, label]) => (
+                    <Chip
+                      key={value}
+                      active={profile.cookingSkill === value}
+                      onClick={() => patch({ cookingSkill: value })}
+                    >
                       {label}
                     </Chip>
                   ))}
@@ -229,48 +293,76 @@ function OnboardingPage() {
         {step === 2 && (
           <section className="animate-fade-up">
             <h1 className="text-2xl font-extrabold text-ink">What do you enjoy eating?</h1>
-            <p className="mt-1.5 text-sm text-ink-soft">Pick a few cuisines and we will lean towards them. You can change this later.</p>
+            <p className="mt-1.5 text-sm text-ink-soft">
+              Pick a few cuisines and we will lean towards them. You can change this later.
+            </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {CUISINES.map((cuisine) => (
-                <Chip key={cuisine} active={(profile.cuisines ?? []).includes(cuisine)} onClick={() => toggle("cuisines", cuisine)}>
+                <Chip
+                  key={cuisine}
+                  active={(profile.cuisines ?? []).includes(cuisine)}
+                  onClick={() => toggle("cuisines", cuisine)}
+                >
                   {cuisine}
                 </Chip>
               ))}
             </div>
             <div className="mt-5">
-              <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">How long do you like to cook?</p>
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">
+                How long do you like to cook?
+              </p>
               <div className="flex flex-wrap gap-2">
-                {([
-                  ["15", "Under 20 min"],
-                  ["30", "About 30 min"],
-                  ["45", "45–60 min"],
-                  ["60", "I like a long cook"],
-                ] as const).map(([value, label]) => (
-                  <Chip key={value} active={profile.cookingTime === value} onClick={() => patch({ cookingTime: value })}>
+                {(
+                  [
+                    ["15", "Under 20 min"],
+                    ["30", "About 30 min"],
+                    ["45", "45–60 min"],
+                    ["60", "I like a long cook"],
+                  ] as const
+                ).map(([value, label]) => (
+                  <Chip
+                    key={value}
+                    active={profile.cookingTime === value}
+                    onClick={() => patch({ cookingTime: value })}
+                  >
                     {label}
                   </Chip>
                 ))}
               </div>
             </div>
             <div className="mt-5">
-              <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">What equipment do you have?</p>
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">
+                What equipment do you have?
+              </p>
               <div className="flex flex-wrap gap-2">
                 {EQUIPMENT.map((item) => (
-                  <Chip key={item} active={(profile.equipment ?? []).includes(item)} onClick={() => toggle("equipment", item)}>
+                  <Chip
+                    key={item}
+                    active={(profile.equipment ?? []).includes(item)}
+                    onClick={() => toggle("equipment", item)}
+                  >
                     {item}
                   </Chip>
                 ))}
               </div>
             </div>
             <div className="mt-5">
-              <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">How often do you eat out?</p>
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">
+                How often do you eat out?
+              </p>
               <div className="flex flex-wrap gap-2">
-                {([
-                  ["rarely", "Rarely"],
-                  ["sometimes", "Sometimes"],
-                  ["often", "Often"],
-                ] as const).map(([value, label]) => (
-                  <Chip key={value} active={profile.eatOutFrequency === value} onClick={() => patch({ eatOutFrequency: value })}>
+                {(
+                  [
+                    ["rarely", "Rarely"],
+                    ["sometimes", "Sometimes"],
+                    ["often", "Often"],
+                  ] as const
+                ).map(([value, label]) => (
+                  <Chip
+                    key={value}
+                    active={profile.eatOutFrequency === value}
+                    onClick={() => patch({ eatOutFrequency: value })}
+                  >
                     {label}
                   </Chip>
                 ))}
@@ -283,21 +375,30 @@ function OnboardingPage() {
           <section className="animate-fade-up">
             <h1 className="text-2xl font-extrabold text-ink">Allergies and foods to avoid</h1>
             <p className="mt-1.5 text-sm text-ink-soft">
-              This is safety information. Caloryn never shows a dish that conflicts with a saved allergy, and never treats unknown
-              ingredient information as safe.
+              This is safety information. Caloryn never shows a dish that conflicts with a saved
+              allergy, and never treats unknown ingredient information as safe.
             </p>
 
             {restrictions.length > 0 && (
               <ul className="mt-4 space-y-2">
                 {restrictions.map((restriction) => (
-                  <li key={restriction.id} className="flex items-center gap-2 rounded-xl border border-border bg-white px-3 py-2.5">
-                    <span className="flex-1 text-sm font-semibold text-ink">{restriction.label}</span>
+                  <li
+                    key={restriction.id}
+                    className="flex items-center gap-2 rounded-xl border border-border bg-white px-3 py-2.5"
+                  >
+                    <span className="flex-1 text-sm font-semibold text-ink">
+                      {restriction.label}
+                    </span>
                     <span className="rounded-md bg-surface px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-ink-soft">
                       {restriction.kind}
                     </span>
                     <button
                       type="button"
-                      onClick={() => setRestrictions((current) => current.filter((item) => item.id !== restriction.id))}
+                      onClick={() =>
+                        setRestrictions((current) =>
+                          current.filter((item) => item.id !== restriction.id),
+                        )
+                      }
                       className="flex size-8 items-center justify-center rounded-lg text-ink-soft hover:bg-surface"
                       aria-label={`Remove ${restriction.label}`}
                     >
@@ -309,10 +410,15 @@ function OnboardingPage() {
             )}
 
             <div className="mt-4">
-              <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">Common ones</p>
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">
+                Common ones
+              </p>
               <div className="flex flex-wrap gap-2">
                 {COMMON_RESTRICTIONS.filter(
-                  (item) => !restrictions.some((restriction) => restriction.label.toLowerCase() === item.label.toLowerCase()),
+                  (item) =>
+                    !restrictions.some(
+                      (restriction) => restriction.label.toLowerCase() === item.label.toLowerCase(),
+                    ),
                 ).map((item) => (
                   <Chip key={item.label} onClick={() => addRestriction(item.label, item.kind)}>
                     <Plus className="size-3.5" aria-hidden="true" /> {item.label}
@@ -322,7 +428,9 @@ function OnboardingPage() {
             </div>
 
             <Card className="mt-4 p-3.5">
-              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-ink-soft">Add something specific</p>
+              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-ink-soft">
+                Add something specific
+              </p>
               <div className="flex gap-2">
                 <input
                   className={inputClass}
@@ -353,8 +461,8 @@ function OnboardingPage() {
 
             <div className="mt-3">
               <InfoNote tone="warn">
-                Restaurant and packaged food information can be incomplete. Always check the original label or ask the
-                provider when an allergy is serious.
+                Restaurant and packaged food information can be incomplete. Always check the
+                original label or ask the provider when an allergy is serious.
               </InfoNote>
             </div>
           </section>
@@ -363,7 +471,10 @@ function OnboardingPage() {
         {step === 4 && (
           <section className="animate-fade-up">
             <h1 className="text-2xl font-extrabold text-ink">Your daily rhythm</h1>
-            <p className="mt-1.5 text-sm text-ink-soft">Meal times help Caloryn put suggestions in the right slot. Everything here is optional.</p>
+            <p className="mt-1.5 text-sm text-ink-soft">
+              Meal times help Caloryn put suggestions in the right slot. Everything here is
+              optional.
+            </p>
             <div className="mt-5 grid grid-cols-3 gap-2">
               {(["breakfast", "lunch", "dinner"] as const).map((slot) => (
                 <Field key={slot} label={slot}>
@@ -372,17 +483,25 @@ function OnboardingPage() {
                     className={inputClass}
                     value={profile.mealRoutine?.[slot] ?? ""}
                     onChange={(event) =>
-                      patch({ mealRoutine: { ...(profile.mealRoutine ?? {}), [slot]: event.target.value } })
+                      patch({
+                        mealRoutine: { ...(profile.mealRoutine ?? {}), [slot]: event.target.value },
+                      })
                     }
                   />
                 </Field>
               ))}
             </div>
             <div className="mt-5">
-              <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">What would you like Caloryn to help with?</p>
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-ink-soft">
+                What would you like Caloryn to help with?
+              </p>
               <div className="flex flex-wrap gap-2">
                 {GOALS.map((goal) => (
-                  <Chip key={goal} active={(profile.goals ?? []).includes(goal)} onClick={() => toggle("goals", goal)}>
+                  <Chip
+                    key={goal}
+                    active={(profile.goals ?? []).includes(goal)}
+                    onClick={() => toggle("goals", goal)}
+                  >
                     {goal}
                   </Chip>
                 ))}
@@ -390,8 +509,8 @@ function OnboardingPage() {
             </div>
             <div className="mt-4">
               <InfoNote>
-                Caloryn does not set weight-loss targets or restrictive diets. It focuses on variety, planning and using
-                what you already have.
+                Caloryn does not set weight-loss targets or restrictive diets. It focuses on
+                variety, planning and using what you already have.
               </InfoNote>
             </div>
           </section>
@@ -407,24 +526,34 @@ function OnboardingPage() {
                 ["Country", profile.country || "Not set"],
                 ["Language", profile.language === "ar" ? "العربية" : "English"],
                 ["Household", profile.household ?? "individual"],
-                ["Cooking time", profile.cookingTime ? `${profile.cookingTime} minutes` : "Not set"],
+                [
+                  "Cooking time",
+                  profile.cookingTime ? `${profile.cookingTime} minutes` : "Not set",
+                ],
                 ["Cuisines", (profile.cuisines ?? []).join(", ") || "None selected"],
                 ["Equipment", (profile.equipment ?? []).join(", ") || "None selected"],
                 ["Goals", (profile.goals ?? []).join(", ") || "None selected"],
                 [
                   "Allergies and avoids",
-                  restrictions.length ? restrictions.map((item) => `${item.label} (${item.kind})`).join(", ") : "None",
+                  restrictions.length
+                    ? restrictions.map((item) => `${item.label} (${item.kind})`).join(", ")
+                    : "None",
                 ],
               ].map(([label, value]) => (
                 <div key={label} className="flex items-start justify-between gap-4 px-4 py-3">
-                  <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">{label}</span>
-                  <span className="max-w-[60%] text-right text-sm font-semibold text-ink">{value}</span>
+                  <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">
+                    {label}
+                  </span>
+                  <span className="max-w-[60%] text-right text-sm font-semibold text-ink">
+                    {value}
+                  </span>
                 </div>
               ))}
             </Card>
             <div className="mt-4">
               <InfoNote tone="brand">
-                You can edit all of this later in your profile, and every suggestion is checked against your allergies.
+                You can edit all of this later in your profile, and every suggestion is checked
+                against your allergies.
               </InfoNote>
             </div>
             {error && <p className="mt-3 text-xs font-semibold text-destructive">{error}</p>}
@@ -462,7 +591,9 @@ function OnboardingPage() {
               </SecondaryButton>
             </>
           )}
-          {error && step < 5 && <p className="text-center text-xs font-semibold text-destructive">{error}</p>}
+          {error && step < 5 && (
+            <p className="text-center text-xs font-semibold text-destructive">{error}</p>
+          )}
         </div>
       </Screen>
     </main>

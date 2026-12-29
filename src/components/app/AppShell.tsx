@@ -23,7 +23,9 @@ export function BottomNav() {
       <ul className="mx-auto flex max-w-[42rem] items-stretch justify-between px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5">
         {NAV.map((item) => {
           const active =
-            item.to === "/" ? pathname === "/" : pathname === item.to || pathname.startsWith(`${item.to}/`);
+            item.to === "/"
+              ? pathname === "/"
+              : pathname === item.to || pathname.startsWith(`${item.to}/`);
           const Icon = item.icon;
           if ("primary" in item && item.primary) {
             return (

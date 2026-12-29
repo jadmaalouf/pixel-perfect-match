@@ -56,9 +56,17 @@ function HomePage() {
     queryFn: () => api.plan(today, addDays(today, 2)),
     enabled: Boolean(session),
   });
-  const pantryQuery = useQuery({ queryKey: ["pantry"], queryFn: api.pantry, enabled: Boolean(session) });
+  const pantryQuery = useQuery({
+    queryKey: ["pantry"],
+    queryFn: api.pantry,
+    enabled: Boolean(session),
+  });
   const cookQuery = useQuery({ queryKey: ["cook"], queryFn: api.cook, enabled: Boolean(session) });
-  const favoritesQuery = useQuery({ queryKey: ["favorites"], queryFn: api.favorites, enabled: Boolean(session) });
+  const favoritesQuery = useQuery({
+    queryKey: ["favorites"],
+    queryFn: api.favorites,
+    enabled: Boolean(session),
+  });
   const notificationsQuery = useQuery({
     queryKey: ["notifications"],
     queryFn: api.notifications,
@@ -77,9 +85,11 @@ function HomePage() {
 
   const firstName = (session.profile.displayName || session.user.name || "there").split(" ")[0];
   const todayMeals = (planQuery.data?.meals ?? []).filter((meal) => meal.date === today);
-  const pantryCount = pantryQuery.data?.items.filter((item) => item.status !== "finished").length ?? 0;
+  const pantryCount =
+    pantryQuery.data?.items.filter((item) => item.status !== "finished").length ?? 0;
   const bestCook = cookQuery.data?.matches[0];
-  const expiring = notificationsQuery.data?.notifications.filter((item) => item.kind === "expiry") ?? [];
+  const expiring =
+    notificationsQuery.data?.notifications.filter((item) => item.kind === "expiry") ?? [];
   const favorites = favoritesQuery.data?.dishes.slice(0, 6) ?? [];
 
   const submitSearch = (event: React.FormEvent) => {
@@ -105,7 +115,9 @@ function HomePage() {
           </Link>
         </header>
 
-        <h2 className="text-2xl font-extrabold leading-tight text-ink">What would you like to make today?</h2>
+        <h2 className="text-2xl font-extrabold leading-tight text-ink">
+          What would you like to make today?
+        </h2>
 
         <form onSubmit={submitSearch} className="mt-4">
           <div className="flex items-center gap-2 rounded-2xl border border-border bg-white px-3 py-2 shadow-card focus-within:border-brand-400">
@@ -133,7 +145,8 @@ function HomePage() {
               <Clock className="size-4 shrink-0 text-amber-800" aria-hidden="true" />
               <p className="flex-1 text-xs font-semibold text-amber-900">
                 {expiring[0]?.title}
-                {expiring.length > 1 ? ` and ${expiring.length - 1} more` : ""} — plan a meal around it.
+                {expiring.length > 1 ? ` and ${expiring.length - 1} more` : ""} — plan a meal around
+                it.
               </p>
               <ArrowRight className="size-4 text-amber-800" aria-hidden="true" />
             </div>
@@ -167,7 +180,12 @@ function HomePage() {
                 params={{ slug: bestCook.dish.slug }}
                 className="flex items-center gap-3 border-t border-border bg-surface/60 p-3"
               >
-                <FoodImage imageKey={bestCook.dish.imageKey} alt={bestCook.dish.name} className="size-14" rounded="lg" />
+                <FoodImage
+                  imageKey={bestCook.dish.imageKey}
+                  alt={bestCook.dish.name}
+                  className="size-14"
+                  rounded="lg"
+                />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-bold text-ink">{bestCook.dish.name}</p>
                   <p className="mt-0.5 truncate text-xs text-ink-soft">{bestCook.reason}</p>
@@ -208,14 +226,22 @@ function HomePage() {
             }
           />
           {planQuery.isLoading && <LoadingBlock label="Loading today's meals" rows={2} />}
-          {planQuery.isError && <ErrorBlock message={errorMessage(planQuery.error)} onRetry={() => void planQuery.refetch()} />}
+          {planQuery.isError && (
+            <ErrorBlock
+              message={errorMessage(planQuery.error)}
+              onRetry={() => void planQuery.refetch()}
+            />
+          )}
           {planQuery.isSuccess && todayMeals.length === 0 && (
             <EmptyState
               icon={<ChefHat className="size-5" aria-hidden="true" />}
               title="Nothing planned for today"
               body="Build a plan from your preferences, or pick a recipe and add it to a meal slot."
               action={
-                <Link to="/plan" className="rounded-xl bg-brand-500 px-4 py-2.5 text-xs font-bold text-white">
+                <Link
+                  to="/plan"
+                  className="rounded-xl bg-brand-500 px-4 py-2.5 text-xs font-bold text-white"
+                >
                   Plan today
                 </Link>
               }
@@ -229,7 +255,12 @@ function HomePage() {
                   params={{ id: meal.id }}
                   className="flex items-center gap-3 rounded-2xl border border-border bg-white p-3 shadow-card"
                 >
-                  <FoodImage imageKey={meal.dish.imageKey} alt={meal.dish.name} className="size-16" rounded="lg" />
+                  <FoodImage
+                    imageKey={meal.dish.imageKey}
+                    alt={meal.dish.name}
+                    className="size-16"
+                    rounded="lg"
+                  />
                   <div className="min-w-0 flex-1">
                     <p className="text-[11px] font-bold uppercase tracking-wide text-brand-700">
                       {SLOT_LABELS[meal.slot]}
@@ -240,7 +271,9 @@ function HomePage() {
                     </p>
                   </div>
                   {meal.status === "prepared" ? (
-                    <span className="rounded-md bg-brand-50 px-2 py-1 text-[10px] font-bold text-brand-800">Prepared</span>
+                    <span className="rounded-md bg-brand-50 px-2 py-1 text-[10px] font-bold text-brand-800">
+                      Prepared
+                    </span>
                   ) : (
                     <ArrowRight className="size-4 shrink-0 text-ink-soft" aria-hidden="true" />
                   )}
@@ -285,7 +318,10 @@ function HomePage() {
               title="No saved recipes yet"
               body="Tap the heart on a recipe to keep it here for later."
               action={
-                <Link to="/recipes" className="rounded-xl border border-border bg-white px-4 py-2.5 text-xs font-bold text-ink">
+                <Link
+                  to="/recipes"
+                  className="rounded-xl border border-border bg-white px-4 py-2.5 text-xs font-bold text-ink"
+                >
                   Browse recipes
                 </Link>
               }
@@ -300,8 +336,12 @@ function HomePage() {
                   className="w-36 shrink-0 snap-start"
                 >
                   <FoodImage imageKey={dish.imageKey} alt={dish.name} className="h-28 w-full" />
-                  <p className="mt-2 line-clamp-2 text-xs font-bold leading-snug text-ink">{dish.name}</p>
-                  <p className="mt-0.5 text-[11px] text-ink-soft">{dish.prepMinutes + dish.cookMinutes} min</p>
+                  <p className="mt-2 line-clamp-2 text-xs font-bold leading-snug text-ink">
+                    {dish.name}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-ink-soft">
+                    {dish.prepMinutes + dish.cookMinutes} min
+                  </p>
                 </Link>
               ))}
             </div>
@@ -309,7 +349,15 @@ function HomePage() {
         </section>
 
         <section className="mt-7">
-          <SectionHeading title="Your preferences" hint="Suggestions follow these" action={<Link to="/profile" className="text-xs font-bold text-brand-700">Edit</Link>} />
+          <SectionHeading
+            title="Your preferences"
+            hint="Suggestions follow these"
+            action={
+              <Link to="/profile" className="text-xs font-bold text-brand-700">
+                Edit
+              </Link>
+            }
+          />
           <Card className="p-4">
             <div className="flex flex-wrap gap-1.5">
               {session.profile.cuisines.slice(0, 3).map((cuisine) => (
@@ -318,7 +366,11 @@ function HomePage() {
                 </Chip>
               ))}
               {session.restrictions.slice(0, 3).map((restriction) => (
-                <Chip key={restriction.id} as="span" className="border-amber-200 bg-amber-50 text-amber-900">
+                <Chip
+                  key={restriction.id}
+                  as="span"
+                  className="border-amber-200 bg-amber-50 text-amber-900"
+                >
                   {restriction.label}
                 </Chip>
               ))}
@@ -335,7 +387,10 @@ function HomePage() {
               />
             </div>
             {!session.profile.onboarded && (
-              <Link to="/onboarding" className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-brand-700">
+              <Link
+                to="/onboarding"
+                className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-brand-700"
+              >
                 Finish setup <ArrowRight className="size-3.5" aria-hidden="true" />
               </Link>
             )}
