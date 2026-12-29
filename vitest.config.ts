@@ -11,6 +11,10 @@ export default defineConfig({
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },
   resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+      // jsdom cannot bundle node:sqlite; the stub keeps route-level tests importable.
+      "node:sqlite": path.resolve(__dirname, "./src/test/sqlite-stub.ts"),
+    },
   },
 });

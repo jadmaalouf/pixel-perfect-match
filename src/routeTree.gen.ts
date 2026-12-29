@@ -10,43 +10,375 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as RetailersRouteImport } from './routes/retailers'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as JournalRouteImport } from './routes/journal'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ShoppingRouteImport } from './routes/shopping'
+import { Route as WelcomeRouteImport } from './routes/welcome'
+import { Route as ApiSplatRouteImport } from './routes/api/$'
+import { Route as FoodSlugRouteImport } from './routes/food/$slug'
+import { Route as KitchenIndexRouteImport } from './routes/kitchen/index'
+import { Route as KitchenCookRouteImport } from './routes/kitchen/cook'
+import { Route as PlanIndexRouteImport } from './routes/plan/index'
+import { Route as RecipesIndexRouteImport } from './routes/recipes/index'
+import { Route as RecipesSlugRouteImport } from './routes/recipes/$slug'
+import { Route as ScanIndexRouteImport } from './routes/scan/index'
+import { Route as ScanBarcodeRouteImport } from './routes/scan/barcode'
+import { Route as ScanLabelRouteImport } from './routes/scan/label'
+import { Route as ScanReviewRouteImport } from './routes/scan/review'
+import { Route as KitchenItemIdRouteImport } from './routes/kitchen/item/$id'
+import { Route as PlanMealIdIndexRouteImport } from './routes/plan/meal/$id/index'
+import { Route as PlanMealIdReplaceRouteImport } from './routes/plan/meal/$id/replace'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RetailersRoute = RetailersRouteImport.update({
-  id: '/retailers',
-  path: '/retailers',
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavoritesRoute = FavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShoppingRoute = ShoppingRouteImport.update({
+  id: '/shopping',
+  path: '/shopping',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSplatRoute = ApiSplatRouteImport.update({
+  id: '/api/$',
+  path: '/api/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FoodSlugRoute = FoodSlugRouteImport.update({
+  id: '/food/$slug',
+  path: '/food/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitchenIndexRoute = KitchenIndexRouteImport.update({
+  id: '/kitchen/',
+  path: '/kitchen/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitchenCookRoute = KitchenCookRouteImport.update({
+  id: '/kitchen/cook',
+  path: '/kitchen/cook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanIndexRoute = PlanIndexRouteImport.update({
+  id: '/plan/',
+  path: '/plan/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecipesIndexRoute = RecipesIndexRouteImport.update({
+  id: '/recipes/',
+  path: '/recipes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecipesSlugRoute = RecipesSlugRouteImport.update({
+  id: '/recipes/$slug',
+  path: '/recipes/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScanIndexRoute = ScanIndexRouteImport.update({
+  id: '/scan/',
+  path: '/scan/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScanBarcodeRoute = ScanBarcodeRouteImport.update({
+  id: '/scan/barcode',
+  path: '/scan/barcode',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScanLabelRoute = ScanLabelRouteImport.update({
+  id: '/scan/label',
+  path: '/scan/label',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScanReviewRoute = ScanReviewRouteImport.update({
+  id: '/scan/review',
+  path: '/scan/review',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitchenItemIdRoute = KitchenItemIdRouteImport.update({
+  id: '/kitchen/item/$id',
+  path: '/kitchen/item/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanMealIdIndexRoute = PlanMealIdIndexRouteImport.update({
+  id: '/plan/meal/$id/',
+  path: '/plan/meal/$id/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanMealIdReplaceRoute = PlanMealIdReplaceRouteImport.update({
+  id: '/plan/meal/$id/replace',
+  path: '/plan/meal/$id/replace',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/retailers': typeof RetailersRoute
+  '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
+  '/favorites': typeof FavoritesRoute
+  '/help': typeof HelpRoute
+  '/journal': typeof JournalRoute
+  '/notifications': typeof NotificationsRoute
+  '/onboarding': typeof OnboardingRoute
+  '/profile': typeof ProfileRoute
+  '/search': typeof SearchRoute
+  '/settings': typeof SettingsRoute
+  '/shopping': typeof ShoppingRoute
+  '/welcome': typeof WelcomeRoute
+  '/api/$': typeof ApiSplatRoute
+  '/food/$slug': typeof FoodSlugRoute
+  '/kitchen/cook': typeof KitchenCookRoute
+  '/recipes/$slug': typeof RecipesSlugRoute
+  '/scan/barcode': typeof ScanBarcodeRoute
+  '/scan/label': typeof ScanLabelRoute
+  '/scan/review': typeof ScanReviewRoute
+  '/kitchen/': typeof KitchenIndexRoute
+  '/plan/': typeof PlanIndexRoute
+  '/recipes/': typeof RecipesIndexRoute
+  '/scan/': typeof ScanIndexRoute
+  '/kitchen/item/$id': typeof KitchenItemIdRoute
+  '/plan/meal/$id/replace': typeof PlanMealIdReplaceRoute
+  '/plan/meal/$id/': typeof PlanMealIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/retailers': typeof RetailersRoute
+  '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
+  '/favorites': typeof FavoritesRoute
+  '/help': typeof HelpRoute
+  '/journal': typeof JournalRoute
+  '/notifications': typeof NotificationsRoute
+  '/onboarding': typeof OnboardingRoute
+  '/profile': typeof ProfileRoute
+  '/search': typeof SearchRoute
+  '/settings': typeof SettingsRoute
+  '/shopping': typeof ShoppingRoute
+  '/welcome': typeof WelcomeRoute
+  '/api/$': typeof ApiSplatRoute
+  '/food/$slug': typeof FoodSlugRoute
+  '/kitchen/cook': typeof KitchenCookRoute
+  '/recipes/$slug': typeof RecipesSlugRoute
+  '/scan/barcode': typeof ScanBarcodeRoute
+  '/scan/label': typeof ScanLabelRoute
+  '/scan/review': typeof ScanReviewRoute
+  '/kitchen': typeof KitchenIndexRoute
+  '/plan': typeof PlanIndexRoute
+  '/recipes': typeof RecipesIndexRoute
+  '/scan': typeof ScanIndexRoute
+  '/kitchen/item/$id': typeof KitchenItemIdRoute
+  '/plan/meal/$id/replace': typeof PlanMealIdReplaceRoute
+  '/plan/meal/$id': typeof PlanMealIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/retailers': typeof RetailersRoute
+  '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
+  '/favorites': typeof FavoritesRoute
+  '/help': typeof HelpRoute
+  '/journal': typeof JournalRoute
+  '/notifications': typeof NotificationsRoute
+  '/onboarding': typeof OnboardingRoute
+  '/profile': typeof ProfileRoute
+  '/search': typeof SearchRoute
+  '/settings': typeof SettingsRoute
+  '/shopping': typeof ShoppingRoute
+  '/welcome': typeof WelcomeRoute
+  '/api/$': typeof ApiSplatRoute
+  '/food/$slug': typeof FoodSlugRoute
+  '/kitchen/cook': typeof KitchenCookRoute
+  '/recipes/$slug': typeof RecipesSlugRoute
+  '/scan/barcode': typeof ScanBarcodeRoute
+  '/scan/label': typeof ScanLabelRoute
+  '/scan/review': typeof ScanReviewRoute
+  '/kitchen/': typeof KitchenIndexRoute
+  '/plan/': typeof PlanIndexRoute
+  '/recipes/': typeof RecipesIndexRoute
+  '/scan/': typeof ScanIndexRoute
+  '/kitchen/item/$id': typeof KitchenItemIdRoute
+  '/plan/meal/$id/replace': typeof PlanMealIdReplaceRoute
+  '/plan/meal/$id/': typeof PlanMealIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/retailers'
+  fullPaths:
+    | '/'
+    | '/assistant'
+    | '/auth'
+    | '/favorites'
+    | '/help'
+    | '/journal'
+    | '/notifications'
+    | '/onboarding'
+    | '/profile'
+    | '/search'
+    | '/settings'
+    | '/shopping'
+    | '/welcome'
+    | '/api/$'
+    | '/food/$slug'
+    | '/kitchen/cook'
+    | '/recipes/$slug'
+    | '/scan/barcode'
+    | '/scan/label'
+    | '/scan/review'
+    | '/kitchen/'
+    | '/plan/'
+    | '/recipes/'
+    | '/scan/'
+    | '/kitchen/item/$id'
+    | '/plan/meal/$id/replace'
+    | '/plan/meal/$id/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/retailers'
-  id: '__root__' | '/' | '/retailers'
+  to:
+    | '/'
+    | '/assistant'
+    | '/auth'
+    | '/favorites'
+    | '/help'
+    | '/journal'
+    | '/notifications'
+    | '/onboarding'
+    | '/profile'
+    | '/search'
+    | '/settings'
+    | '/shopping'
+    | '/welcome'
+    | '/api/$'
+    | '/food/$slug'
+    | '/kitchen/cook'
+    | '/recipes/$slug'
+    | '/scan/barcode'
+    | '/scan/label'
+    | '/scan/review'
+    | '/kitchen'
+    | '/plan'
+    | '/recipes'
+    | '/scan'
+    | '/kitchen/item/$id'
+    | '/plan/meal/$id/replace'
+    | '/plan/meal/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/assistant'
+    | '/auth'
+    | '/favorites'
+    | '/help'
+    | '/journal'
+    | '/notifications'
+    | '/onboarding'
+    | '/profile'
+    | '/search'
+    | '/settings'
+    | '/shopping'
+    | '/welcome'
+    | '/api/$'
+    | '/food/$slug'
+    | '/kitchen/cook'
+    | '/recipes/$slug'
+    | '/scan/barcode'
+    | '/scan/label'
+    | '/scan/review'
+    | '/kitchen/'
+    | '/plan/'
+    | '/recipes/'
+    | '/scan/'
+    | '/kitchen/item/$id'
+    | '/plan/meal/$id/replace'
+    | '/plan/meal/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  RetailersRoute: typeof RetailersRoute
+  AssistantRoute: typeof AssistantRoute
+  AuthRoute: typeof AuthRoute
+  FavoritesRoute: typeof FavoritesRoute
+  HelpRoute: typeof HelpRoute
+  JournalRoute: typeof JournalRoute
+  NotificationsRoute: typeof NotificationsRoute
+  OnboardingRoute: typeof OnboardingRoute
+  ProfileRoute: typeof ProfileRoute
+  SearchRoute: typeof SearchRoute
+  SettingsRoute: typeof SettingsRoute
+  ShoppingRoute: typeof ShoppingRoute
+  WelcomeRoute: typeof WelcomeRoute
+  ApiSplatRoute: typeof ApiSplatRoute
+  FoodSlugRoute: typeof FoodSlugRoute
+  KitchenCookRoute: typeof KitchenCookRoute
+  RecipesSlugRoute: typeof RecipesSlugRoute
+  ScanBarcodeRoute: typeof ScanBarcodeRoute
+  ScanLabelRoute: typeof ScanLabelRoute
+  ScanReviewRoute: typeof ScanReviewRoute
+  KitchenIndexRoute: typeof KitchenIndexRoute
+  PlanIndexRoute: typeof PlanIndexRoute
+  RecipesIndexRoute: typeof RecipesIndexRoute
+  ScanIndexRoute: typeof ScanIndexRoute
+  KitchenItemIdRoute: typeof KitchenItemIdRoute
+  PlanMealIdReplaceRoute: typeof PlanMealIdReplaceRoute
+  PlanMealIdIndexRoute: typeof PlanMealIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,11 +390,186 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/retailers': {
-      id: '/retailers'
-      path: '/retailers'
-      fullPath: '/retailers'
-      preLoaderRoute: typeof RetailersRouteImport
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favorites': {
+      id: '/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof FavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shopping': {
+      id: '/shopping'
+      path: '/shopping'
+      fullPath: '/shopping'
+      preLoaderRoute: typeof ShoppingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/$': {
+      id: '/api/$'
+      path: '/api/$'
+      fullPath: '/api/$'
+      preLoaderRoute: typeof ApiSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/food/$slug': {
+      id: '/food/$slug'
+      path: '/food/$slug'
+      fullPath: '/food/$slug'
+      preLoaderRoute: typeof FoodSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kitchen/': {
+      id: '/kitchen/'
+      path: '/kitchen'
+      fullPath: '/kitchen/'
+      preLoaderRoute: typeof KitchenIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kitchen/cook': {
+      id: '/kitchen/cook'
+      path: '/kitchen/cook'
+      fullPath: '/kitchen/cook'
+      preLoaderRoute: typeof KitchenCookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plan/': {
+      id: '/plan/'
+      path: '/plan'
+      fullPath: '/plan/'
+      preLoaderRoute: typeof PlanIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recipes/': {
+      id: '/recipes/'
+      path: '/recipes'
+      fullPath: '/recipes/'
+      preLoaderRoute: typeof RecipesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recipes/$slug': {
+      id: '/recipes/$slug'
+      path: '/recipes/$slug'
+      fullPath: '/recipes/$slug'
+      preLoaderRoute: typeof RecipesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan/': {
+      id: '/scan/'
+      path: '/scan'
+      fullPath: '/scan/'
+      preLoaderRoute: typeof ScanIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan/barcode': {
+      id: '/scan/barcode'
+      path: '/scan/barcode'
+      fullPath: '/scan/barcode'
+      preLoaderRoute: typeof ScanBarcodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan/label': {
+      id: '/scan/label'
+      path: '/scan/label'
+      fullPath: '/scan/label'
+      preLoaderRoute: typeof ScanLabelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan/review': {
+      id: '/scan/review'
+      path: '/scan/review'
+      fullPath: '/scan/review'
+      preLoaderRoute: typeof ScanReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kitchen/item/$id': {
+      id: '/kitchen/item/$id'
+      path: '/kitchen/item/$id'
+      fullPath: '/kitchen/item/$id'
+      preLoaderRoute: typeof KitchenItemIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plan/meal/$id/': {
+      id: '/plan/meal/$id/'
+      path: '/plan/meal/$id'
+      fullPath: '/plan/meal/$id/'
+      preLoaderRoute: typeof PlanMealIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plan/meal/$id/replace': {
+      id: '/plan/meal/$id/replace'
+      path: '/plan/meal/$id/replace'
+      fullPath: '/plan/meal/$id/replace'
+      preLoaderRoute: typeof PlanMealIdReplaceRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -70,7 +577,32 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  RetailersRoute: RetailersRoute,
+  AssistantRoute: AssistantRoute,
+  AuthRoute: AuthRoute,
+  FavoritesRoute: FavoritesRoute,
+  HelpRoute: HelpRoute,
+  JournalRoute: JournalRoute,
+  NotificationsRoute: NotificationsRoute,
+  OnboardingRoute: OnboardingRoute,
+  ProfileRoute: ProfileRoute,
+  SearchRoute: SearchRoute,
+  SettingsRoute: SettingsRoute,
+  ShoppingRoute: ShoppingRoute,
+  WelcomeRoute: WelcomeRoute,
+  ApiSplatRoute: ApiSplatRoute,
+  FoodSlugRoute: FoodSlugRoute,
+  KitchenCookRoute: KitchenCookRoute,
+  RecipesSlugRoute: RecipesSlugRoute,
+  ScanBarcodeRoute: ScanBarcodeRoute,
+  ScanLabelRoute: ScanLabelRoute,
+  ScanReviewRoute: ScanReviewRoute,
+  KitchenIndexRoute: KitchenIndexRoute,
+  PlanIndexRoute: PlanIndexRoute,
+  RecipesIndexRoute: RecipesIndexRoute,
+  ScanIndexRoute: ScanIndexRoute,
+  KitchenItemIdRoute: KitchenItemIdRoute,
+  PlanMealIdReplaceRoute: PlanMealIdReplaceRoute,
+  PlanMealIdIndexRoute: PlanMealIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
