@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as RetailersRouteImport } from './routes/retailers'
+import { Route as SupermarketRouteImport } from './routes/supermarket'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const RetailersRoute = RetailersRouteImport.update({
   path: '/retailers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SupermarketRoute = SupermarketRouteImport.update({
+  id: '/supermarket',
+  path: '/supermarket',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/retailers': typeof RetailersRoute
+  '/supermarket': typeof SupermarketRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/retailers': typeof RetailersRoute
+  '/supermarket': typeof SupermarketRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/retailers': typeof RetailersRoute
+  '/supermarket': typeof SupermarketRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/retailers'
+  fullPaths: '/' | '/retailers' | '/supermarket'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/retailers'
-  id: '__root__' | '/' | '/retailers'
+  to: '/' | '/retailers' | '/supermarket'
+  id: '__root__' | '/' | '/retailers' | '/supermarket'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   RetailersRoute: typeof RetailersRoute
+  SupermarketRoute: typeof SupermarketRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RetailersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/supermarket': {
+      id: '/supermarket'
+      path: '/supermarket'
+      fullPath: '/supermarket'
+      preLoaderRoute: typeof SupermarketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   RetailersRoute: RetailersRoute,
+  SupermarketRoute: SupermarketRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
